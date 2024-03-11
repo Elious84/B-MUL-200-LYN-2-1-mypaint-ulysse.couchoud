@@ -46,6 +46,11 @@ typedef struct {
     sfSprite *greyBanner;
     sfVector2f scale_greyBanner;
     sfVector2f pos_greyBanner;
+
+    sfTexture *my_toolBanner;
+    sfSprite *toolBanner;
+    sfVector2f scale_toolBanner;
+    sfVector2f pos_toolBanner;
 } name_t;
 
 #endif /* !MY_H_ */
