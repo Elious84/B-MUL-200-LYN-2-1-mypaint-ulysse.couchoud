@@ -38,7 +38,12 @@ int main(void)
     sfSprite_setScale(st->toolBanner, st->scale_toolBanner);
     sfSprite_setTexture(st->toolBanner, st->my_toolBanner, sfTrue);
     sfSprite_setPosition(st->toolBanner, st->pos_toolBanner);
+
     while (sfRenderWindow_isOpen(st->window)) {
+        st->mouse = sfMouse_getPositionRenderWindow(st->window);
+        st->mouse_pos.x = st->mouse.x;
+        st->mouse_pos.y = st->mouse.y;
+        // printf("mouse x : %d mouse y : %d\n", st->mouse.x, st->mouse.y);
         button_close(st);
         sfRenderWindow_clear(st->window, sfWhite);
         sfRenderWindow_drawSprite(st->window, st->greyBanner, NULL);
