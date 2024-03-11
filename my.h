@@ -41,6 +41,11 @@ typedef struct {
     sfVideoMode video_mode;
     sfRenderWindow *window;
     sfEvent event;
+
+    sfTexture *my_greyBanner;
+    sfSprite *greyBanner;
+    sfVector2f scale_greyBanner;
+    sfVector2f pos_greyBanner;
 } name_t;
 
 #endif /* !MY_H_ */
