@@ -25,6 +25,8 @@ int main(void)
     "my_paint", sfClose | sfResize, NULL);
     while (sfRenderWindow_isOpen(st->window)) {
         button_close(st);
+        sfRenderWindow_display(st->window);
+        sfRenderWindow_clear(st->window, sfWhite);
     }
     return 0;
 }
