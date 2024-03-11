@@ -52,10 +52,13 @@ typedef struct {
     sfSprite *toolBanner;
     sfVector2f scale_toolBanner;
     sfVector2f pos_toolBanner;
-    sfBool isDrawing;
 
     sfVector2i mouse;
     sfVector2f mouse_pos;
+
+    sfRenderTexture *renderTexture;
+    sfSprite *textureSprite;
+    sfBool isDrawing;
 } name_t;
 
 #endif /* !MY_H_ */
