@@ -25,7 +25,7 @@ int main(void)
     "my_paint", sfClose | sfResize, NULL);
     st->my_greyBanner = sfTexture_createFromFile("image/greyBanner.jpg", NULL);
     st->greyBanner = sfSprite_create();
-    st->scale_greyBanner = (sfVector2f){3, 1};
+    st->scale_greyBanner = (sfVector2f){3, 0.7};
     st->pos_greyBanner = (sfVector2f){0, 0};
     sfSprite_setScale(st->greyBanner, st->scale_greyBanner);
     sfSprite_setTexture(st->greyBanner, st->my_greyBanner, sfTrue);
