@@ -5,6 +5,7 @@
 ** my
 */
 
+#include <SFML/Config.h>
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <fcntl.h>
@@ -51,6 +52,7 @@ typedef struct {
     sfSprite *toolBanner;
     sfVector2f scale_toolBanner;
     sfVector2f pos_toolBanner;
+    sfBool isDrawing;
 
     sfVector2i mouse;
     sfVector2f mouse_pos;
