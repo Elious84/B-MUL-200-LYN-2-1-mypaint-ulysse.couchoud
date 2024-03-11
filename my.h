@@ -1,0 +1,46 @@
+/*
+** EPITECH PROJECT, 2023
+** my.h
+** File description:
+** my
+*/
+
+#include <sys/types.h>
+#include <sys/stat.h>
+#include <fcntl.h>
+#include <SFML/Graphics.h>
+#include <SFML/Audio.h>
+#include <SFML/Graphics.h>
+#include <SFML/Graphics/Color.h>
+#include <SFML/Audio.h>
+#include <SFML/Graphics/Rect.h>
+#include <SFML/System.h>
+#include <SFML/System/Clock.h>
+#include <SFML/Graphics/Export.h>
+#include <SFML/Graphics/Color.h>
+#include <SFML/Graphics/Rect.h>
+#include <SFML/Graphics/Types.h>
+#include <SFML/Graphics/PrimitiveType.h>
+#include <SFML/Graphics/RenderStates.h>
+#include <SFML/Graphics/Vertex.h>
+#include <SFML/Window/Event.h>
+#include <SFML/Window/VideoMode.h>
+#include <SFML/Window/WindowHandle.h>
+#include <SFML/Window/Window.h>
+#include <SFML/System/Vector2.h>
+#include <stddef.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <time.h>
+
+#ifndef MY_H_
+    #define MY_H_
+
+typedef struct {
+    sfVideoMode video_mode;
+    sfRenderWindow *window;
+    sfEvent event;
+} name_t;
+
+#endif /* !MY_H_ */
