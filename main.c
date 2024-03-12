@@ -65,10 +65,10 @@ int main(void)
     st->textureSprite = sfSprite_create();
     sfSprite_setTexture(st->textureSprite, sfRenderTexture_getTexture(st->renderTexture), sfFalse);
 
-    st->file = "Fichier";
     st->font_text = sfFont_createFromFile("image/Roboto-Black.ttf");
+    st->file = "Fichier";
     st->file_text = sfText_create();
-    st->pos_file_text = (sfVector2f){30, 5};
+    st->pos_file_text = (sfVector2f){50, 5};
     sfText_setString(st->file_text, st->file);
     sfText_setFont(st->file_text, st->font_text);
     sfText_setCharacterSize(st->file_text, 30);
@@ -77,7 +77,7 @@ int main(void)
 
     st->edit = "Modifier";
     st->edit_text = sfText_create();
-    st->pos_edit_text = (sfVector2f){180, 5};
+    st->pos_edit_text = (sfVector2f){250, 5};
     sfText_setString(st->edit_text, st->edit);
     sfText_setFont(st->edit_text, st->font_text);
     sfText_setCharacterSize(st->edit_text, 30);
@@ -86,15 +86,42 @@ int main(void)
 
     st->help = "Aide";
     st->help_text = sfText_create();
-    st->pos_help_text = (sfVector2f){350, 5};
+    st->pos_help_text = (sfVector2f){500, 5};
     sfText_setString(st->help_text, st->help);
     sfText_setFont(st->help_text, st->font_text);
     sfText_setCharacterSize(st->help_text, 30);
     sfText_setPosition(st->help_text, st->pos_help_text);
     sfText_setFillColor(st->help_text, sfWhite);
 
+    st->new_file = "Nouveau Fichier";
+    st->new_file_text = sfText_create();
+    st->pos_new_file_text = (sfVector2f){10, 80};
+    sfText_setString(st->new_file_text, st->new_file);
+    sfText_setFont(st->new_file_text, st->font_text);
+    sfText_setCharacterSize(st->new_file_text, 24);
+    sfText_setPosition(st->new_file_text, st->pos_new_file_text);
+    sfText_setFillColor(st->new_file_text, sfWhite);
+
+    st->open_file = "Ouvrir un Fichier";
+    st->open_file_text = sfText_create();
+    st->pos_open_file_text = (sfVector2f){10, 140};
+    sfText_setString(st->open_file_text, st->open_file);
+    sfText_setFont(st->open_file_text, st->font_text);
+    sfText_setCharacterSize(st->open_file_text, 24);
+    sfText_setPosition(st->open_file_text, st->pos_open_file_text);
+    sfText_setFillColor(st->open_file_text, sfWhite);
+
+    st->save_file = "Sauvegarder";
+    st->save_file_text = sfText_create();
+    st->pos_save_file_text= (sfVector2f){20, 200};
+    sfText_setString(st->save_file_text, st->save_file);
+    sfText_setFont(st->save_file_text, st->font_text);
+    sfText_setCharacterSize(st->save_file_text, 24);
+    sfText_setPosition(st->save_file_text, st->pos_save_file_text);
+    sfText_setFillColor(st->save_file_text, sfWhite);
+
     st->rectangle = sfRectangleShape_create();
-    sfVector2f size = {550, 300};
+    sfVector2f size = {200, 230};
     sfRectangleShape_setSize(st->rectangle, size);
     sfColor grey = sfColor_fromRGB(128, 128, 128);
     sfRectangleShape_setFillColor(st->rectangle, grey);
@@ -132,8 +159,12 @@ int main(void)
         st->mouse.y >= 0 && st->mouse.y <= 45)
             if_button_pressed(st, &j);
 
-        if (st->key == 1)
+        if (st->key == 1){
             sfRenderWindow_drawRectangleShape(st->window, st->rectangle, NULL);
+            sfRenderWindow_drawText(st->window, st->new_file_text, NULL);
+            sfRenderWindow_drawText(st->window, st->open_file_text, NULL);
+            sfRenderWindow_drawText(st->window, st->save_file_text, NULL);
+        }
 
         sfRenderWindow_display(st->window);
     }

@@ -76,6 +76,18 @@ typedef struct {
     sfText *help_text;
     sfVector2f pos_help_text;
 
+    char *new_file;
+    sfText *new_file_text;
+    sfVector2f pos_new_file_text;
+
+    char *open_file;
+    sfText *open_file_text;
+    sfVector2f pos_open_file_text;
+
+    char *save_file;
+    sfText *save_file_text;
+    sfVector2f pos_save_file_text;
+
     sfRectangleShape *rectangle;
 } name_t;
 
