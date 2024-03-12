@@ -233,7 +233,7 @@ int main(void)
 
     sfTexture* texture = sfTexture_create(WINDOW_WIDTH / PIXEL_SIZE, WINDOW_HEIGHT / PIXEL_SIZE);
     sfSprite* sprite = sfSprite_create();
-    sfVector2f pos_draw = {0, 80};
+    sfVector2f pos_draw = {0, 8};
     sfSprite_setTexture(sprite, texture, sfTrue);
     sfSprite_setPosition(sprite, pos_draw);
 
