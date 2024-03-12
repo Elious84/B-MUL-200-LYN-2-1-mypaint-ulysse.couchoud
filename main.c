@@ -155,6 +155,42 @@ int main(void)
     sfText_setPosition(st->save_file_text, st->pos_save_file_text);
     sfText_setFillColor(st->save_file_text, sfWhite);
 
+    st->pencil = "Pinceaux";
+    st->pencil_text = sfText_create();
+    st->pos_pencil_text = (sfVector2f){250, 80};
+    sfText_setString(st->pencil_text, st->pencil);
+    sfText_setFont(st->pencil_text, st->font_text);
+    sfText_setCharacterSize(st->pencil_text, 24);
+    sfText_setPosition(st->pencil_text, st->pos_pencil_text);
+    sfText_setFillColor(st->pencil_text, sfWhite);
+
+    st->eraser = "Gomme";
+    st->eraser_text = sfText_create();
+    st->pos_eraser_text = (sfVector2f){255, 140};
+    sfText_setString(st->eraser_text, st->eraser);
+    sfText_setFont(st->eraser_text, st->font_text);
+    sfText_setCharacterSize(st->eraser_text, 24);
+    sfText_setPosition(st->eraser_text, st->pos_eraser_text);
+    sfText_setFillColor(st->eraser_text, sfWhite);
+
+    st->options = "Options";
+    st->options_text = sfText_create();
+    st->pos_options_text = (sfVector2f){455, 80};
+    sfText_setString(st->options_text, st->options);
+    sfText_setFont(st->options_text, st->font_text);
+    sfText_setCharacterSize(st->options_text, 24);
+    sfText_setPosition(st->options_text, st->pos_options_text);
+    sfText_setFillColor(st->options_text, sfWhite);
+
+    st->howToUse = "Aide";
+    st->howToUse_text = sfText_create();
+    st->pos_howToUse_text = (sfVector2f){475, 140};
+    sfText_setString(st->howToUse_text, st->howToUse);
+    sfText_setFont(st->howToUse_text, st->font_text);
+    sfText_setCharacterSize(st->howToUse_text, 24);
+    sfText_setPosition(st->howToUse_text, st->pos_howToUse_text);
+    sfText_setFillColor(st->howToUse_text, sfWhite);
+
     st->rectangle_file = sfRectangleShape_create();
     st->size_rec_file = (sfVector2f){200, 230};
     sfRectangleShape_setSize(st->rectangle_file, st->size_rec_file);
@@ -224,9 +260,13 @@ int main(void)
         }
         if (st->key_modify == 1){
             sfRenderWindow_drawRectangleShape(st->window, st->rectangle_modify, NULL);
+            sfRenderWindow_drawText(st->window, st->pencil_text, NULL);
+            sfRenderWindow_drawText(st->window, st->eraser_text, NULL);
         }
         if (st->key_save == 1){
             sfRenderWindow_drawRectangleShape(st->window, st->rectangle_save, NULL);
+            sfRenderWindow_drawText(st->window, st->options_text, NULL);
+            sfRenderWindow_drawText(st->window, st->howToUse_text, NULL);
         }
         sfRenderWindow_display(st->window);
     }

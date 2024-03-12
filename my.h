@@ -90,6 +90,22 @@ typedef struct {
     sfText *save_file_text;
     sfVector2f pos_save_file_text;
 
+    char *pencil;
+    sfText *pencil_text;
+    sfVector2f pos_pencil_text;
+
+    char *eraser;
+    sfText *eraser_text;
+    sfVector2f pos_eraser_text;
+
+    char *options;
+    sfText *options_text;
+    sfVector2f pos_options_text;
+
+    char *howToUse;
+    sfText *howToUse_text;
+    sfVector2f pos_howToUse_text;
+
     sfRectangleShape *rectangle_file;
     sfVector2f size_rec_file;
     sfVector2f position_rec_file;
