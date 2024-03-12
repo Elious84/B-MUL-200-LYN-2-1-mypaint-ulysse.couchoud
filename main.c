@@ -217,7 +217,7 @@ int main(void)
         st->mouse = sfMouse_getPositionRenderWindow(st->window);
         st->mouse_pos.x = st->mouse.x;
         st->mouse_pos.y = st->mouse.y;
-        printf("%d : %d\n", st->mouse.x, st->mouse.y);
+        // printf("%d : %d\n", st->mouse.x, st->mouse.y);
         st->currentPos = sfMouse_getPositionRenderWindow(st->window);
         button_close(st);
 
