@@ -1,10 +1,18 @@
 /*
-** EPITECH PROJECT, 2023
-** main
+** EPITECH PROJECT, 2024
+** B-MUL-200-LYN-2-1-mypaint-ulysse.couchoud
 ** File description:
-** main.c
+** main
 */
+
 #include "my.h"
+#include <SFML/Graphics/Color.h>
+
+
+#define WINDOW_WIDTH 1920
+#define WINDOW_HEIGHT 980
+#define PIXEL_SIZE 1
+#define NEIGHBOR_PIXELS 5 // Taille de la zone autour du pixel cliqué
 
 void button_close(name_t *st)
 {
@@ -96,7 +104,7 @@ int main(void)
     st->clock = sfClock_create();
 
     st->isDrawing = sfFalse;
-    st->renderTexture = sfRenderTexture_create(1920, 1080, sfFalse);
+    st->renderTexture = sfRenderTexture_create(1920, 1200, sfFalse);
     st->textureSprite = sfSprite_create();
     sfSprite_setTexture(st->textureSprite, sfRenderTexture_getTexture(st->renderTexture), sfFalse);
 
@@ -213,8 +221,28 @@ int main(void)
     st->position_rec_save = (sfVector2f){400, 45};
     sfRectangleShape_setPosition(st->rectangle_save, st->position_rec_save);
 
+    sfUint8 pixels[(WINDOW_WIDTH / PIXEL_SIZE) * (WINDOW_HEIGHT / PIXEL_SIZE) * 4]; // RGBA format
+
+    // Initialize the pixels to white
+    for (int i = 0; i < (WINDOW_WIDTH / PIXEL_SIZE) * (WINDOW_HEIGHT / PIXEL_SIZE) * 4; i += 4) {
+        pixels[i] = 255; // Red
+        pixels[i + 1] = 255; // Green
+        pixels[i + 2] = 255; // Blue
+        pixels[i + 3] = 255; // Alpha
+    }
+
+    sfTexture* texture = sfTexture_create(WINDOW_WIDTH / PIXEL_SIZE, WINDOW_HEIGHT / PIXEL_SIZE);
+    sfSprite* sprite = sfSprite_create();
+    sfVector2f pos_draw = {0, 80};
+    sfSprite_setTexture(sprite, texture, sfTrue);
+    sfSprite_setPosition(sprite, pos_draw);
+
+    // Update the texture
+    sfTexture_updateFromPixels(texture, pixels, WINDOW_WIDTH / PIXEL_SIZE, WINDOW_HEIGHT / PIXEL_SIZE, 0, 0);
+
     while (sfRenderWindow_isOpen(st->window)) {
         st->mouse = sfMouse_getPositionRenderWindow(st->window);
+        sfVector2i adaptedMousePosition;
         st->mouse_pos.x = st->mouse.x;
         st->mouse_pos.y = st->mouse.y;
         // printf("%d : %d\n", st->mouse.x, st->mouse.y);
@@ -222,18 +250,30 @@ int main(void)
         button_close(st);
 
         if (st->isDrawing) {
-            sfCircleShape* circle = sfCircleShape_create();
-            sfCircleShape_setRadius(circle, 5);
-            sfCircleShape_setFillColor(circle, sfRed);
-            sfCircleShape_setPosition(circle, (sfVector2f){st->mouse.x, st->mouse.y});
-            sfRenderTexture_drawCircleShape(st->renderTexture, circle, NULL);
-            sfCircleShape_destroy(circle);
-            drawLine(st, sfRed);
-            sfRenderTexture_display(st->renderTexture);
+            int x = sfMouse_getPositionRenderWindow(st->window).x / PIXEL_SIZE;
+            int y = sfMouse_getPositionRenderWindow(st->window).y / PIXEL_SIZE;
+
+            // Set the clicked pixel and its neighbors to red
+            for (int i = -NEIGHBOR_PIXELS; i <= NEIGHBOR_PIXELS; ++i) {
+                for (int j = -NEIGHBOR_PIXELS; j <= NEIGHBOR_PIXELS; ++j) {
+                    int nx = x + i;
+                    int ny = y + j;
+                    if (nx >= 0 && nx < WINDOW_WIDTH / PIXEL_SIZE && ny >= 0 && ny < WINDOW_HEIGHT / PIXEL_SIZE) {
+                        pixels[(nx + ny * (WINDOW_WIDTH / PIXEL_SIZE)) * 4] = 255; // Red
+                        pixels[(nx + ny * (WINDOW_WIDTH / PIXEL_SIZE)) * 4 + 1] = 0; // Green
+                        pixels[(nx + ny * (WINDOW_WIDTH / PIXEL_SIZE)) * 4 + 2] = 0; // Blue
+                        pixels[(nx + ny * (WINDOW_WIDTH / PIXEL_SIZE)) * 4 + 3] = 255; // Alpha
+                    }
+                }
+            }
+
+            // Update the texture
+            sfTexture_updateFromPixels(texture, pixels, WINDOW_WIDTH / PIXEL_SIZE, WINDOW_HEIGHT / PIXEL_SIZE, 0, 0);
         }
 
         st->lastPos = st->currentPos;
-        sfRenderWindow_clear(st->window, sfWhite);
+        sfRenderWindow_clear(st->window, sfBlack);
+        sfRenderWindow_drawSprite(st->window, sprite, NULL);
         sfRenderWindow_drawSprite(st->window, st->textureSprite, NULL);
         sfRenderWindow_drawSprite(st->window, st->toolBanner, NULL);
         sfRenderWindow_drawText(st->window, st->file_text, NULL);
@@ -270,6 +310,8 @@ int main(void)
         }
         sfRenderWindow_display(st->window);
     }
+    sfSprite_destroy(sprite);
+    sfTexture_destroy(texture);
     sfRenderTexture_destroy(st->renderTexture);
     sfSprite_destroy(st->textureSprite);
     sfRenderWindow_destroy(st->window);
