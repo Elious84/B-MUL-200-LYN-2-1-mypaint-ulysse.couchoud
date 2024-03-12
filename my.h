@@ -39,7 +39,9 @@
     #define MY_H_
 
 typedef struct {
-    int key;
+    int key_file;
+    int key_modify;
+    int key_save;
     int i;
 
     sfVideoMode video_mode;
@@ -88,7 +90,17 @@ typedef struct {
     sfText *save_file_text;
     sfVector2f pos_save_file_text;
 
-    sfRectangleShape *rectangle;
+    sfRectangleShape *rectangle_file;
+    sfVector2f size_rec_file;
+    sfVector2f position_rec_file;
+
+    sfRectangleShape *rectangle_modify;
+    sfVector2f size_rec_modify;
+    sfVector2f position_rec_modify;
+
+    sfRectangleShape *rectangle_save;
+    sfVector2f size_rec_save;
+    sfVector2f position_rec_save;
 } name_t;
 
 void drawLine(name_t *st, sfColor color);

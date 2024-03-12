@@ -21,7 +21,7 @@ void button_close(name_t *st)
 }
 
 
-int if_button_pressed(name_t *st, int *j)
+int if_file_pressed(name_t *st, int *j)
 {
     st->i = sfTime_asMilliseconds(sfClock_getElapsedTime(st->clock));
     if (st->event.type == sfEvtMouseButtonPressed){
@@ -29,9 +29,43 @@ int if_button_pressed(name_t *st, int *j)
             if (st->i > 100){
                 *j += 1;
                 if ((*j) % 2 == 0)
-                    st->key = 1;
+                    st->key_file = 1;
                 else
-                    st->key = 0;
+                    st->key_file = 0;
+            }
+        }
+        sfClock_restart(st->clock);
+    }
+}
+
+int if_modify_pressed(name_t *st, int *j)
+{
+    st->i = sfTime_asMilliseconds(sfClock_getElapsedTime(st->clock));
+    if (st->event.type == sfEvtMouseButtonPressed){
+        if (st->event.mouseButton.button == sfMouseLeft){
+            if (st->i > 100){
+                *j += 1;
+                if ((*j) % 2 == 0)
+                    st->key_modify = 1;
+                else
+                    st->key_modify = 0;
+            }
+        }
+        sfClock_restart(st->clock);
+    }
+}
+
+int if_save_pressed(name_t *st, int *j)
+{
+    st->i = sfTime_asMilliseconds(sfClock_getElapsedTime(st->clock));
+    if (st->event.type == sfEvtMouseButtonPressed){
+        if (st->event.mouseButton.button == sfMouseLeft){
+            if (st->i > 100){
+                *j += 1;
+                if ((*j) % 2 == 0)
+                    st->key_save = 1;
+                else
+                    st->key_save = 0;
             }
         }
         sfClock_restart(st->clock);
@@ -43,7 +77,8 @@ int main(void)
     name_t *st;
     int j = 0;
     st = malloc(sizeof(name_t));
-    st->key = 0;
+    st->key_file = 0;
+    st->key_modify = 0;
     st->i = 0;
 
     st->video_mode = (sfVideoMode){1920, 1080, 32};
@@ -77,7 +112,7 @@ int main(void)
 
     st->edit = "Modifier";
     st->edit_text = sfText_create();
-    st->pos_edit_text = (sfVector2f){250, 5};
+    st->pos_edit_text = (sfVector2f){240, 5};
     sfText_setString(st->edit_text, st->edit);
     sfText_setFont(st->edit_text, st->font_text);
     sfText_setCharacterSize(st->edit_text, 30);
@@ -86,7 +121,7 @@ int main(void)
 
     st->help = "Aide";
     st->help_text = sfText_create();
-    st->pos_help_text = (sfVector2f){500, 5};
+    st->pos_help_text = (sfVector2f){470, 5};
     sfText_setString(st->help_text, st->help);
     sfText_setFont(st->help_text, st->font_text);
     sfText_setCharacterSize(st->help_text, 30);
@@ -120,19 +155,33 @@ int main(void)
     sfText_setPosition(st->save_file_text, st->pos_save_file_text);
     sfText_setFillColor(st->save_file_text, sfWhite);
 
-    st->rectangle = sfRectangleShape_create();
-    sfVector2f size = {200, 230};
-    sfRectangleShape_setSize(st->rectangle, size);
+    st->rectangle_file = sfRectangleShape_create();
+    st->size_rec_file = (sfVector2f){200, 230};
+    sfRectangleShape_setSize(st->rectangle_file, st->size_rec_file);
     sfColor grey = sfColor_fromRGB(128, 128, 128);
-    sfRectangleShape_setFillColor(st->rectangle, grey);
-    sfVector2f position = {0, 45};
-    sfRectangleShape_setPosition(st->rectangle, position);
+    sfRectangleShape_setFillColor(st->rectangle_file, grey);
+    st->position_rec_file = (sfVector2f){0, 45};
+    sfRectangleShape_setPosition(st->rectangle_file, st->position_rec_file);
+
+    st->rectangle_modify = sfRectangleShape_create();
+    st->size_rec_modify = (sfVector2f){200, 230};
+    sfRectangleShape_setSize(st->rectangle_modify, st->size_rec_modify);
+    sfRectangleShape_setFillColor(st->rectangle_modify, grey);
+    st->position_rec_modify = (sfVector2f){200, 45};
+    sfRectangleShape_setPosition(st->rectangle_modify, st->position_rec_modify);
+
+    st->rectangle_save = sfRectangleShape_create();
+    st->size_rec_save = (sfVector2f){200, 230};
+    sfRectangleShape_setSize(st->rectangle_save, st->size_rec_save);
+    sfRectangleShape_setFillColor(st->rectangle_save, grey);
+    st->position_rec_save = (sfVector2f){400, 45};
+    sfRectangleShape_setPosition(st->rectangle_save, st->position_rec_save);
 
     while (sfRenderWindow_isOpen(st->window)) {
         st->mouse = sfMouse_getPositionRenderWindow(st->window);
         st->mouse_pos.x = st->mouse.x;
         st->mouse_pos.y = st->mouse.y;
-        // printf("%d : %d\n", st->mouse.x, st->mouse.y);
+        printf("%d : %d\n", st->mouse.x, st->mouse.y);
         st->currentPos = sfMouse_getPositionRenderWindow(st->window);
         button_close(st);
 
@@ -157,15 +206,28 @@ int main(void)
 
         if (st->mouse.x >= 0 && st->mouse.x <= 135 &&
         st->mouse.y >= 0 && st->mouse.y <= 45)
-            if_button_pressed(st, &j);
+            if_file_pressed(st, &j);
 
-        if (st->key == 1){
-            sfRenderWindow_drawRectangleShape(st->window, st->rectangle, NULL);
+        if (st->mouse.x >= 200 && st->mouse.x <= 400 &&
+        st->mouse.y >= 0 && st->mouse.y <= 45)
+            if_modify_pressed(st, &j);
+
+        if (st->mouse.x >= 400 && st->mouse.x <= 600 &&
+        st->mouse.y >= 0 && st->mouse.y <= 45)
+            if_save_pressed(st, &j);
+
+        if (st->key_file == 1){
+            sfRenderWindow_drawRectangleShape(st->window, st->rectangle_file, NULL);
             sfRenderWindow_drawText(st->window, st->new_file_text, NULL);
             sfRenderWindow_drawText(st->window, st->open_file_text, NULL);
             sfRenderWindow_drawText(st->window, st->save_file_text, NULL);
         }
-
+        if (st->key_modify == 1){
+            sfRenderWindow_drawRectangleShape(st->window, st->rectangle_modify, NULL);
+        }
+        if (st->key_save == 1){
+            sfRenderWindow_drawRectangleShape(st->window, st->rectangle_save, NULL);
+        }
         sfRenderWindow_display(st->window);
     }
     sfRenderTexture_destroy(st->renderTexture);
