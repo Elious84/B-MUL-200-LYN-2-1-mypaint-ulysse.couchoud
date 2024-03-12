@@ -59,6 +59,13 @@ typedef struct {
     sfRenderTexture *renderTexture;
     sfSprite *textureSprite;
     sfBool isDrawing;
+    sfClock *clock;
+    sfVector2i startPos;
+    sfVector2i lastPos;
+    sfVector2i currentPos;
+    sfCircleShape* pixel;
 } name_t;
+
+void drawLine(name_t *st, sfColor color);
 
 #endif /* !MY_H_ */

@@ -5,16 +5,17 @@
 ** main.c
 */
 #include "my.h"
+
 void button_close(name_t *st)
 {
     while (sfRenderWindow_pollEvent(st->window, &(st->event))){
         if (st->event.type == sfEvtClosed)
             sfRenderWindow_close(st->window);
         if (st->event.type == sfEvtMouseButtonPressed && st->event.mouseButton.button == sfMouseLeft) {
-            st->isDrawing = sfTrue; // Start drawing
+            st->isDrawing = sfTrue;
         }
         if (st->event.type == sfEvtMouseButtonReleased && st->event.mouseButton.button == sfMouseLeft) {
-            st->isDrawing = sfFalse; // Stop drawing
+            st->isDrawing = sfFalse;
         }
     }
 }
@@ -25,6 +26,7 @@ int main(void)
     st->video_mode = (sfVideoMode){1920, 1080, 32};
     st->window = sfRenderWindow_create(st->video_mode,
     "my_paint", sfClose | sfResize, NULL);
+    st->lastPos = sfMouse_getPositionRenderWindow(st->window);
     st->my_greyBanner = sfTexture_createFromFile("image/greyBanner.jpg", NULL);
     st->greyBanner = sfSprite_create();
     st->scale_greyBanner = (sfVector2f){3, 0.7};
@@ -49,7 +51,7 @@ int main(void)
         st->mouse = sfMouse_getPositionRenderWindow(st->window);
         st->mouse_pos.x = st->mouse.x;
         st->mouse_pos.y = st->mouse.y;
-        // printf("mouse x : %d mouse y : %d\n", st->mouse.x, st->mouse.y);
+        st->currentPos = sfMouse_getPositionRenderWindow(st->window);
         button_close(st);
 
         if (st->isDrawing) {
@@ -59,9 +61,11 @@ int main(void)
             sfCircleShape_setPosition(circle, (sfVector2f){st->mouse.x, st->mouse.y});
             sfRenderTexture_drawCircleShape(st->renderTexture, circle, NULL);
             sfCircleShape_destroy(circle);
-            sfRenderTexture_display(st->renderTexture); // Update the texture with drawn content
+            drawLine(st, sfRed);
+            sfRenderTexture_display(st->renderTexture);
         }
 
+        st->lastPos = st->currentPos;
         sfRenderWindow_clear(st->window, sfWhite);
         sfRenderWindow_drawSprite(st->window, st->textureSprite, NULL);
         sfRenderWindow_drawSprite(st->window, st->greyBanner, NULL);
