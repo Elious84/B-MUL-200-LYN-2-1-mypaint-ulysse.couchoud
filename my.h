@@ -39,6 +39,8 @@
     #define MY_H_
 
 typedef struct {
+    int key;
+
     sfVideoMode video_mode;
     sfRenderWindow *window;
     sfEvent event;
@@ -72,6 +74,8 @@ typedef struct {
     char *help;
     sfText *help_text;
     sfVector2f pos_help_text;
+
+    sfRectangleShape *rectangle;
 } name_t;
 
 void drawLine(name_t *st, sfColor color);

@@ -19,10 +19,28 @@ void button_close(name_t *st)
         }
     }
 }
+
+int if_button_pressed(name_t *st, int *i)
+{
+    if (st->event.type == sfEvtMouseButtonPressed){
+        if (st->event.mouseButton.button == sfMouseLeft){
+            *i += 1;
+            if ((*i) % 2 == 0)
+                st->key = 1;
+            else
+                st->key = 0;
+            printf("%d\n", *i);
+        }
+    }
+}
+
 int main(void)
 {
     name_t *st;
+    int i = 0;
     st = malloc(sizeof(name_t));
+    st->key = 0;
+
     st->video_mode = (sfVideoMode){1920, 1080, 32};
     st->window = sfRenderWindow_create(st->video_mode,
     "my_paint", sfClose | sfResize, NULL);
@@ -43,7 +61,7 @@ int main(void)
     st->file = "Fichier";
     st->font_text = sfFont_createFromFile("image/Roboto-Black.ttf");
     st->file_text = sfText_create();
-    st->pos_file_text = (sfVector2f){10, 5};
+    st->pos_file_text = (sfVector2f){30, 5};
     sfText_setString(st->file_text, st->file);
     sfText_setFont(st->file_text, st->font_text);
     sfText_setCharacterSize(st->file_text, 30);
@@ -52,7 +70,7 @@ int main(void)
 
     st->edit = "Modifier";
     st->edit_text = sfText_create();
-    st->pos_edit_text = (sfVector2f){150, 5};
+    st->pos_edit_text = (sfVector2f){180, 5};
     sfText_setString(st->edit_text, st->edit);
     sfText_setFont(st->edit_text, st->font_text);
     sfText_setCharacterSize(st->edit_text, 30);
@@ -61,17 +79,26 @@ int main(void)
 
     st->help = "Aide";
     st->help_text = sfText_create();
-    st->pos_help_text = (sfVector2f){310, 5};
+    st->pos_help_text = (sfVector2f){350, 5};
     sfText_setString(st->help_text, st->help);
     sfText_setFont(st->help_text, st->font_text);
     sfText_setCharacterSize(st->help_text, 30);
     sfText_setPosition(st->help_text, st->pos_help_text);
     sfText_setFillColor(st->help_text, sfWhite);
 
+    st->rectangle = sfRectangleShape_create();
+    sfVector2f size = {550, 300};
+    sfRectangleShape_setSize(st->rectangle, size);
+    sfColor grey = sfColor_fromRGB(128, 128, 128);
+    sfRectangleShape_setFillColor(st->rectangle, grey);
+    sfVector2f position = {0, 45};
+    sfRectangleShape_setPosition(st->rectangle, position);
+
     while (sfRenderWindow_isOpen(st->window)) {
         st->mouse = sfMouse_getPositionRenderWindow(st->window);
         st->mouse_pos.x = st->mouse.x;
         st->mouse_pos.y = st->mouse.y;
+        // printf("%d : %d\n", st->mouse.x, st->mouse.y);
         st->currentPos = sfMouse_getPositionRenderWindow(st->window);
         button_close(st);
 
@@ -93,6 +120,14 @@ int main(void)
         sfRenderWindow_drawText(st->window, st->file_text, NULL);
         sfRenderWindow_drawText(st->window, st->edit_text, NULL);
         sfRenderWindow_drawText(st->window, st->help_text, NULL);
+
+        if (st->mouse.x >= 0 && st->mouse.x <= 135 &&
+        st->mouse.y >= 0 && st->mouse.y <= 45)
+            if_button_pressed(st, &i);
+
+        if (st->key == 1)
+            sfRenderWindow_drawRectangleShape(st->window, st->rectangle, NULL);
+
         sfRenderWindow_display(st->window);
     }
     sfRenderTexture_destroy(st->renderTexture);
