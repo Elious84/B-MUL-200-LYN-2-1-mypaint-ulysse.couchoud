@@ -43,11 +43,6 @@ typedef struct {
     sfRenderWindow *window;
     sfEvent event;
 
-    sfTexture *my_greyBanner;
-    sfSprite *greyBanner;
-    sfVector2f scale_greyBanner;
-    sfVector2f pos_greyBanner;
-
     sfTexture *my_toolBanner;
     sfSprite *toolBanner;
     sfVector2f scale_toolBanner;
@@ -64,6 +59,19 @@ typedef struct {
     sfVector2i lastPos;
     sfVector2i currentPos;
     sfCircleShape* pixel;
+
+    sfFont *font_text;
+    char *file;
+    sfText *file_text;
+    sfVector2f pos_file_text;
+
+    char *edit;
+    sfText *edit_text;
+    sfVector2f pos_edit_text;
+
+    char *help;
+    sfText *help_text;
+    sfVector2f pos_help_text;
 } name_t;
 
 void drawLine(name_t *st, sfColor color);

@@ -27,13 +27,6 @@ int main(void)
     st->window = sfRenderWindow_create(st->video_mode,
     "my_paint", sfClose | sfResize, NULL);
     st->lastPos = sfMouse_getPositionRenderWindow(st->window);
-    st->my_greyBanner = sfTexture_createFromFile("image/greyBanner.jpg", NULL);
-    st->greyBanner = sfSprite_create();
-    st->scale_greyBanner = (sfVector2f){3, 0.7};
-    st->pos_greyBanner = (sfVector2f){0, 0};
-    sfSprite_setScale(st->greyBanner, st->scale_greyBanner);
-    sfSprite_setTexture(st->greyBanner, st->my_greyBanner, sfTrue);
-    sfSprite_setPosition(st->greyBanner, st->pos_greyBanner);
     st->my_toolBanner = sfTexture_createFromFile("image/toolBanner.jpg", NULL);
     st->toolBanner = sfSprite_create();
     st->scale_toolBanner = (sfVector2f){2, 0.06};
@@ -46,6 +39,34 @@ int main(void)
     st->renderTexture = sfRenderTexture_create(1920, 1080, sfFalse);
     st->textureSprite = sfSprite_create();
     sfSprite_setTexture(st->textureSprite, sfRenderTexture_getTexture(st->renderTexture), sfFalse);
+
+    st->file = "Fichier";
+    st->font_text = sfFont_createFromFile("image/Roboto-Black.ttf");
+    st->file_text = sfText_create();
+    st->pos_file_text = (sfVector2f){10, 5};
+    sfText_setString(st->file_text, st->file);
+    sfText_setFont(st->file_text, st->font_text);
+    sfText_setCharacterSize(st->file_text, 30);
+    sfText_setPosition(st->file_text, st->pos_file_text);
+    sfText_setFillColor(st->file_text, sfWhite);
+
+    st->edit = "Modifier";
+    st->edit_text = sfText_create();
+    st->pos_edit_text = (sfVector2f){150, 5};
+    sfText_setString(st->edit_text, st->edit);
+    sfText_setFont(st->edit_text, st->font_text);
+    sfText_setCharacterSize(st->edit_text, 30);
+    sfText_setPosition(st->edit_text, st->pos_edit_text);
+    sfText_setFillColor(st->edit_text, sfWhite);
+
+    st->help = "Aide";
+    st->help_text = sfText_create();
+    st->pos_help_text = (sfVector2f){310, 5};
+    sfText_setString(st->help_text, st->help);
+    sfText_setFont(st->help_text, st->font_text);
+    sfText_setCharacterSize(st->help_text, 30);
+    sfText_setPosition(st->help_text, st->pos_help_text);
+    sfText_setFillColor(st->help_text, sfWhite);
 
     while (sfRenderWindow_isOpen(st->window)) {
         st->mouse = sfMouse_getPositionRenderWindow(st->window);
@@ -68,8 +89,10 @@ int main(void)
         st->lastPos = st->currentPos;
         sfRenderWindow_clear(st->window, sfWhite);
         sfRenderWindow_drawSprite(st->window, st->textureSprite, NULL);
-        sfRenderWindow_drawSprite(st->window, st->greyBanner, NULL);
         sfRenderWindow_drawSprite(st->window, st->toolBanner, NULL);
+        sfRenderWindow_drawText(st->window, st->file_text, NULL);
+        sfRenderWindow_drawText(st->window, st->edit_text, NULL);
+        sfRenderWindow_drawText(st->window, st->help_text, NULL);
         sfRenderWindow_display(st->window);
     }
     sfRenderTexture_destroy(st->renderTexture);
