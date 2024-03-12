@@ -40,6 +40,7 @@
 
 typedef struct {
     int key;
+    int i;
 
     sfVideoMode video_mode;
     sfRenderWindow *window;

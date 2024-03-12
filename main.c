@@ -20,26 +20,31 @@ void button_close(name_t *st)
     }
 }
 
-int if_button_pressed(name_t *st, int *i)
+
+int if_button_pressed(name_t *st, int *j)
 {
+    st->i = sfTime_asMilliseconds(sfClock_getElapsedTime(st->clock));
     if (st->event.type == sfEvtMouseButtonPressed){
         if (st->event.mouseButton.button == sfMouseLeft){
-            *i += 1;
-            if ((*i) % 2 == 0)
-                st->key = 1;
-            else
-                st->key = 0;
-            printf("%d\n", *i);
+            if (st->i > 100){
+                *j += 1;
+                if ((*j) % 2 == 0)
+                    st->key = 1;
+                else
+                    st->key = 0;
+            }
         }
+        sfClock_restart(st->clock);
     }
 }
 
 int main(void)
 {
     name_t *st;
-    int i = 0;
+    int j = 0;
     st = malloc(sizeof(name_t));
     st->key = 0;
+    st->i = 0;
 
     st->video_mode = (sfVideoMode){1920, 1080, 32};
     st->window = sfRenderWindow_create(st->video_mode,
@@ -52,6 +57,8 @@ int main(void)
     sfSprite_setScale(st->toolBanner, st->scale_toolBanner);
     sfSprite_setTexture(st->toolBanner, st->my_toolBanner, sfTrue);
     sfSprite_setPosition(st->toolBanner, st->pos_toolBanner);
+
+    st->clock = sfClock_create();
 
     st->isDrawing = sfFalse;
     st->renderTexture = sfRenderTexture_create(1920, 1080, sfFalse);
@@ -123,7 +130,7 @@ int main(void)
 
         if (st->mouse.x >= 0 && st->mouse.x <= 135 &&
         st->mouse.y >= 0 && st->mouse.y <= 45)
-            if_button_pressed(st, &i);
+            if_button_pressed(st, &j);
 
         if (st->key == 1)
             sfRenderWindow_drawRectangleShape(st->window, st->rectangle, NULL);
