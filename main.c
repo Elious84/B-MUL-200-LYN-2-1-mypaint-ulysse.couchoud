@@ -407,6 +407,7 @@ int main(void)
     sfTexture_updateFromImage(texture, image, 0, 0);
 
     sfSprite_setTexture(sprite, texture, sfTrue);
+    sfImage *screenshot = sfRenderWindow_capture(st->window);
 
     while (sfRenderWindow_isOpen(st->window)) {
         st->mouse = sfMouse_getPositionRenderWindow(st->window);
@@ -515,6 +516,8 @@ int main(void)
             if (st->mouse.x >= 0 && st->mouse.x <= 200 &&
             st->mouse.y >= 200 && st->mouse.y <= 230){
                 if_save_pressed(st, &j);
+                if (st->key_save == 1)
+                    sfImage_saveToFile(screenshot, "untitled.jpg");
             }
         }
         if (st->key_new_file == 1)
