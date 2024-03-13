@@ -15,8 +15,6 @@ void button_close(name_t *st)
         if (st->event.type == sfEvtMouseButtonReleased && st->event.mouseButton.button == sfMouseLeft) {
             st->isDrawing = sfFalse;
         }
-        if (st->event.type == sfEvtClosed)
-            sfRenderWindow_close(st->window);
         if (st->event.type == sfEvtKeyPressed) {
             if (st->event.key.code == sfKeyLeft)
                 st->pixelPos.x -= 5;
@@ -102,18 +100,10 @@ int if_help_pressed(name_t *st, int *j)
 
 int if_save_pressed(name_t *st, int *j)
 {
-    st->i = sfTime_asMilliseconds(sfClock_getElapsedTime(st->clock));
     if (st->event.type == sfEvtMouseButtonPressed){
         if (st->event.mouseButton.button == sfMouseLeft){
-            if (st->i > 100){
-                *j += 1;
-                if ((*j) % 2 == 0)
-                    st->key_save = 1;
-                else
-                    st->key_save = 0;
-            }
+            st->key_save = 1;
         }
-        sfClock_restart(st->clock);
     }
     return 0;
 }
@@ -393,7 +383,7 @@ int main(void)
     sfTexture* texture = sfTexture_create(WINDOW_WIDTH, WINDOW_HEIGHT);
     sfSprite* sprite = sfSprite_create();
     sfImage* image = sfImage_create(WINDOW_WIDTH, WINDOW_HEIGHT);
-    st->pixelPos = (sfVector2i){0, 0};
+    st->pixelPos = (sfVector2i){650, 300};
     sfVector2f spritePosition = {0, 0}; // Nouvelle variable pour la position du sprite
     st->color = st->pencilColor;
 
@@ -407,7 +397,6 @@ int main(void)
     sfTexture_updateFromImage(texture, image, 0, 0);
 
     sfSprite_setTexture(sprite, texture, sfTrue);
-    sfImage *screenshot = sfRenderWindow_capture(st->window);
 
     while (sfRenderWindow_isOpen(st->window)) {
         st->mouse = sfMouse_getPositionRenderWindow(st->window);
@@ -517,7 +506,7 @@ int main(void)
             st->mouse.y >= 200 && st->mouse.y <= 230){
                 if_save_pressed(st, &j);
                 if (st->key_save == 1)
-                    sfImage_saveToFile(screenshot, "untitled.jpg");
+                    sfImage_saveToFile(image, "untitled.jpg");
             }
         }
         if (st->key_new_file == 1)
