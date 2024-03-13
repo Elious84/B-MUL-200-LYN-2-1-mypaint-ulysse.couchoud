@@ -41,8 +41,9 @@
 typedef struct {
     int key_file;
     int key_modify;
-    int key_save;
+    int key_help;
     int key_new_file;
+    int key_save;
     int i;
 
     sfVideoMode video_mode;

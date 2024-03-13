@@ -65,6 +65,24 @@ int if_new_file_pressed(name_t *st, int *j)
     return 0;
 }
 
+int if_help_pressed(name_t *st, int *j)
+{
+    st->i = sfTime_asMilliseconds(sfClock_getElapsedTime(st->clock));
+    if (st->event.type == sfEvtMouseButtonPressed){
+        if (st->event.mouseButton.button == sfMouseLeft){
+            if (st->i > 100){
+                *j += 1;
+                if ((*j) % 2 == 0)
+                    st->key_help = 1;
+                else
+                    st->key_help = 0;
+            }
+        }
+        sfClock_restart(st->clock);
+    }
+    return 0;
+}
+
 int if_save_pressed(name_t *st, int *j)
 {
     st->i = sfTime_asMilliseconds(sfClock_getElapsedTime(st->clock));
@@ -94,8 +112,9 @@ int main(void)
 
     st->key_file = 0;
     st->key_modify = 0;
-    st->key_save = 0;
+    st->key_help = 0;
     st->key_new_file = 0;
+    st->key_save = 0;
     st->i = 0;
     st->video_mode = (sfVideoMode){1920, 1080, 32};
     st->window = sfRenderWindow_create(st->video_mode,
@@ -327,6 +346,7 @@ int main(void)
     sfVector2f pos_draw = {0, 8};
     sfSprite_setTexture(sprite, texture, sfTrue);
     sfSprite_setPosition(sprite, pos_draw);
+    sfImage *screenshot = sfRenderWindow_capture(st->window);
 
     // Update the texture
     sfTexture_updateFromPixels(texture, pixels, WINDOW_WIDTH / PIXEL_SIZE, WINDOW_HEIGHT / PIXEL_SIZE, 0, 0);
@@ -336,7 +356,7 @@ int main(void)
         sfVector2i adaptedMousePosition;
         st->mouse_pos.x = st->mouse.x;
         st->mouse_pos.y = st->mouse.y;
-        printf("x : %d; y : %d\n", st->mouse.x, st->mouse.y);
+        // printf("x : %d; y : %d\n", st->mouse.x, st->mouse.y);
         st->currentPos = sfMouse_getPositionRenderWindow(st->window);
         button_close(st);
 
@@ -418,7 +438,7 @@ int main(void)
 
         if (st->mouse.x >= 400 && st->mouse.x <= 600 &&
         st->mouse.y >= 0 && st->mouse.y <= 45)
-            if_save_pressed(st, &j);
+            if_help_pressed(st, &j);
 
         if (st->key_file == 1){
             sfRenderWindow_drawRectangleShape(st->window, st->rectangle_file, NULL);
@@ -428,6 +448,12 @@ int main(void)
             if (st->mouse.x >= 0 && st->mouse.x <= 200 &&
             st->mouse.y >= 85 && st->mouse.y <= 100)
                 if_new_file_pressed(st, &j);
+            if (st->mouse.x >= 0 && st->mouse.x <= 200 &&
+            st->mouse.y >= 200 && st->mouse.y <= 230){
+                if_save_pressed(st, &j);
+                if (st->key_save == 1)
+                    sfImage_saveToFile(screenshot, "image.jpg");
+            }
         }
         if (st->key_new_file == 1)
             sfRenderWindow_drawRectangleShape(st->window, st->rectangle_new_file, NULL);
@@ -437,7 +463,7 @@ int main(void)
             sfRenderWindow_drawText(st->window, st->pencil_text, NULL);
             sfRenderWindow_drawText(st->window, st->eraser_text, NULL);
         }
-        if (st->key_save == 1){
+        if (st->key_help == 1){
             sfRenderWindow_drawRectangleShape(st->window, st->rectangle_save, NULL);
             sfRenderWindow_drawText(st->window, st->options_text, NULL);
             sfRenderWindow_drawText(st->window, st->howToUse_text, NULL);
