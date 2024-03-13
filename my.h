@@ -172,6 +172,10 @@ typedef struct {
     sfVector2f size_rec_cyan;
     sfVector2f position_rec_cyan;
 
+    sfCircleShape *circle_thickness;
+    sfVector2f size_thickness;
+    sfVector2f position_thickness;
+
     sfColor pencilColor;
 } name_t;
 

@@ -364,6 +364,13 @@ int main(void)
     st->position_rec_pencil = (sfVector2f){650, 200};
     sfRectangleShape_setPosition(st->rectangle_pencil, st->position_rec_pencil);
 
+    st->circle_thickness = sfCircleShape_create();
+    st->size_thickness = (sfVector2f){500, 500};
+    sfCircleShape_setScale(st->circle_thickness, st->size_thickness);
+    sfCircleShape_setFillColor(st->circle_thickness, sfBlack);
+    st->position_thickness = (sfVector2f){650, 200};
+    sfCircleShape_setPosition(st->circle_thickness, st->position_thickness);
+
     st->pencilColor = sfColor_fromRGB(0, 0, 0);
 
     sfUint8 pixels[(WINDOW_WIDTH / PIXEL_SIZE) * (WINDOW_HEIGHT / PIXEL_SIZE) * 4];
@@ -440,6 +447,7 @@ int main(void)
         sfRenderWindow_drawText(st->window, st->file_text, NULL);
         sfRenderWindow_drawText(st->window, st->edit_text, NULL);
         sfRenderWindow_drawText(st->window, st->help_text, NULL);
+        sfRenderWindow_drawCircleShape(st->window, st->circle_thickness, NULL);
 
         if (st->mouse.x >= 830 && st->mouse.x <= 860 &&
         st->mouse.y >= 100 && st->mouse.y <= 130)
