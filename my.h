@@ -177,6 +177,8 @@ typedef struct {
     sfVector2f position_thickness;
 
     sfColor pencilColor;
+    sfVector2i pixelPos;
+    sfColor color;
 } name_t;
 
 void drawLine(int x0, int y0, int x1, int y1, sfUint8 *pixels, name_t *st);

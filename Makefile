@@ -9,7 +9,7 @@ CFILES = $(wildcard *.c)
 
 OBJ = $(CFILES:.c=.o)
 
-FLAGS = -lcsfml-graphics -lcsfml-system -lcsfml-audio -I include -o
+FLAGS = -lcsfml-graphics -lcsfml-window -lcsfml-system -lcsfml-audio -I include -o
 
 NAME = my_paint
 

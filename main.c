@@ -1,9 +1,8 @@
 #include "my.h"
 
-#define WINDOW_WIDTH 1920
-#define WINDOW_HEIGHT 1080
-#define PIXEL_SIZE 1
-#define NEIGHBOR_PIXELS 5
+#define WINDOW_WIDTH 600
+#define WINDOW_HEIGHT 600
+#define PIXEL_SIZE 10
 
 void button_close(name_t *st)
 {
@@ -15,6 +14,24 @@ void button_close(name_t *st)
         }
         if (st->event.type == sfEvtMouseButtonReleased && st->event.mouseButton.button == sfMouseLeft) {
             st->isDrawing = sfFalse;
+        }
+        if (st->event.type == sfEvtClosed)
+            sfRenderWindow_close(st->window);
+        if (st->event.type == sfEvtKeyPressed) {
+            if (st->event.key.code == sfKeyLeft)
+                st->pixelPos.x -= 5;
+            if (st->event.key.code == sfKeyRight)
+                st->pixelPos.x += 5;
+            if (st->event.key.code == sfKeyUp)
+                st->pixelPos.y -= 5;
+            if (st->event.key.code == sfKeyDown)
+                st->pixelPos.y += 5;
+        }
+        if (st->event.type == sfEvtMouseButtonPressed && st->event.mouseButton.button == sfMouseLeft) {
+            st->color = sfRed;
+        }
+        if (st->event.type == sfEvtMouseButtonReleased && st->event.mouseButton.button == sfMouseLeft) {
+            st->color = sfWhite;
         }
     }
 }
@@ -373,31 +390,23 @@ int main(void)
 
     st->pencilColor = sfColor_fromRGB(0, 0, 0);
 
-    sfUint8 pixels[(WINDOW_WIDTH / PIXEL_SIZE) * (WINDOW_HEIGHT / PIXEL_SIZE) * 4];
+    sfTexture* texture = sfTexture_create(WINDOW_WIDTH, WINDOW_HEIGHT);
+    sfSprite* sprite = sfSprite_create();
+    sfImage* image = sfImage_create(WINDOW_WIDTH, WINDOW_HEIGHT);
+    st->pixelPos = (sfVector2i){0, 0};
+    sfVector2f spritePosition = {0, 0}; // Nouvelle variable pour la position du sprite
+    st->color = st->pencilColor;
 
-    // Initialize the pixels to white
-    for (int i = 0; i < (WINDOW_WIDTH / PIXEL_SIZE) * (WINDOW_HEIGHT / PIXEL_SIZE) * 4; i += 4) {
-        pixels[i] = 255; // Red
-        pixels[i + 1] = 255; // Green
-        pixels[i + 2] = 255; // Blue
-        pixels[i + 3] = 255; // Alpha
+    // Initialize image with white pixels
+    for (int x = 0; x < WINDOW_WIDTH; x++) {
+        for (int y = 0; y < WINDOW_HEIGHT; y++) {
+            sfImage_setPixel(image, x, y, sfWhite);
+        }
     }
 
-    sfTexture* texture = sfTexture_create(WINDOW_WIDTH / PIXEL_SIZE, WINDOW_HEIGHT / PIXEL_SIZE);
-    if (texture == NULL) // Add texture creation check
-        return 84;
+    sfTexture_updateFromImage(texture, image, 0, 0);
 
-    sfSprite* sprite = sfSprite_create();
-    if (sprite == NULL) // Add sprite creation check
-        return 84;
-
-    sfVector2f pos_draw = {0, 8};
     sfSprite_setTexture(sprite, texture, sfTrue);
-    sfSprite_setPosition(sprite, pos_draw);
-    sfImage *screenshot = sfRenderWindow_capture(st->window);
-
-    // Update the texture
-    sfTexture_updateFromPixels(texture, pixels, WINDOW_WIDTH / PIXEL_SIZE, WINDOW_HEIGHT / PIXEL_SIZE, 0, 0);
 
     while (sfRenderWindow_isOpen(st->window)) {
         st->mouse = sfMouse_getPositionRenderWindow(st->window);
@@ -406,34 +415,40 @@ int main(void)
         st->mouse_pos.y = st->mouse.y;
         printf("x : %d; y : %d\n", st->mouse.x, st->mouse.y);
         st->currentPos = sfMouse_getPositionRenderWindow(st->window);
+        sfColor brushColor = st->pencilColor;
         button_close(st);
 
-        if (st->isDrawing) {
-            int x = sfMouse_getPositionRenderWindow(st->window).x / PIXEL_SIZE;
-            int y = sfMouse_getPositionRenderWindow(st->window).y / PIXEL_SIZE;
-            drawLine(st->lastPos.x, st->lastPos.y, st->currentPos.x, st->currentPos.y, pixels, st);
-            // Set the clicked pixel and its neighbors to red
-            sfColor brushColor = st->pencilColor;
-            for (int i = -NEIGHBOR_PIXELS; i <= NEIGHBOR_PIXELS; ++i) {
-                for (int j = -NEIGHBOR_PIXELS; j <= NEIGHBOR_PIXELS; ++j) {
-                    int nx = x + i;
-                    int ny = y + j;
-                    if (nx >= 0 && nx < WINDOW_WIDTH / PIXEL_SIZE && ny >= 0 && ny < WINDOW_HEIGHT / PIXEL_SIZE) {
-                        pixels[(nx + ny * (WINDOW_WIDTH / PIXEL_SIZE)) * 4] = brushColor.r; // Red
-                        pixels[(nx + ny * (WINDOW_WIDTH / PIXEL_SIZE)) * 4 + 1] = brushColor.g; // Green
-                        pixels[(nx + ny * (WINDOW_WIDTH / PIXEL_SIZE)) * 4 + 2] = brushColor.b; // Blue
-                        pixels[(nx + ny * (WINDOW_WIDTH / PIXEL_SIZE)) * 4 + 3] = brushColor.a; // Alpha
-                    }
+        if (sfMouse_isButtonPressed(sfMouseLeft)) {
+            sfVector2i mousePos = sfMouse_getPositionRenderWindow(st->window);
+            int startX = mousePos.x - PIXEL_SIZE / 2 - st->pixelPos.x;
+            int startY = mousePos.y - PIXEL_SIZE / 2 - st->pixelPos.y;
+
+            // Draw red pixels in the area of mouse click
+            for (int x = startX; x < startX + PIXEL_SIZE; x++) {
+                for (int y = startY; y < startY + PIXEL_SIZE; y++) {
+                    if (x >= 0 && x < WINDOW_WIDTH && y >= 0 && y < WINDOW_HEIGHT)
+                        sfImage_setPixel(image, x, y, brushColor);
                 }
             }
 
-            // Update the texture
-            sfTexture_updateFromPixels(texture, pixels, WINDOW_WIDTH / PIXEL_SIZE, WINDOW_HEIGHT / PIXEL_SIZE, 0, 0);
+            sfTexture_updateFromImage(texture, image, 0, 0);
         }
+
+        spritePosition.x = (float)st->pixelPos.x;
+        spritePosition.y = (float)st->pixelPos.y;
+        sfSprite_setPosition(sprite, spritePosition);
 
         st->lastPos = st->currentPos;
         sfRenderWindow_clear(st->window, sfBlack);
         sfRenderWindow_drawSprite(st->window, sprite, NULL);
+        sfVector2i mousePos = sfMouse_getPositionRenderWindow(st->window);
+        sfVector2f adaptedMousePos = {(float)(mousePos.x - st->pixelPos.x), (float)(mousePos.y - st->pixelPos.y)};
+        sfCircleShape* cursor = sfCircleShape_create();
+        sfCircleShape_setRadius(cursor, 3);
+        sfCircleShape_setFillColor(cursor, sfGreen);
+        sfCircleShape_setPosition(cursor, adaptedMousePos);
+        sfRenderWindow_drawCircleShape(st->window, cursor, NULL);
+        sfCircleShape_destroy(cursor);
         sfRenderWindow_drawSprite(st->window, st->textureSprite, NULL);
         sfRenderWindow_drawSprite(st->window, st->greyBanner, NULL);
         sfRenderWindow_drawSprite(st->window, st->toolBanner, NULL);
@@ -500,8 +515,6 @@ int main(void)
             if (st->mouse.x >= 0 && st->mouse.x <= 200 &&
             st->mouse.y >= 200 && st->mouse.y <= 230){
                 if_save_pressed(st, &j);
-                if (st->key_save == 1)
-                    sfImage_saveToFile(screenshot, "untitled.jpg");
             }
         }
         if (st->key_new_file == 1)
@@ -530,5 +543,10 @@ int main(void)
         }
         sfRenderWindow_display(st->window);
     }
+    sfSprite_destroy(sprite);
+    sfTexture_destroy(texture);
+    sfSprite_destroy(st->textureSprite);
+    sfRenderWindow_destroy(st->window);
+    free(st);
     return 0;
 }
