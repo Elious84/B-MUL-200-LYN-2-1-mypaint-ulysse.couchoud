@@ -101,6 +101,26 @@ int if_save_pressed(name_t *st, int *j)
     return 0;
 }
 
+int if_pencil_pressed(name_t *st)
+{
+    if (st->event.type == sfEvtMouseButtonPressed){
+        if (st->event.mouseButton.button == sfMouseLeft){
+            st->key_pencil = 1;
+        }
+    }
+    return 0;
+}
+
+int if_cross_pressed(name_t *st)
+{
+    if (st->event.type == sfEvtMouseButtonPressed){
+        if (st->event.mouseButton.button == sfMouseLeft){
+            st->key_pencil = 0;
+        }
+    }
+    return 0;
+}
+
 int main(void)
 {
     name_t *st;
@@ -116,17 +136,15 @@ int main(void)
     st->key_new_file = 0;
     st->key_save = 0;
     st->i = 0;
+    st->key_pencil = 0;
     st->video_mode = (sfVideoMode){1920, 1080, 32};
     st->window = sfRenderWindow_create(st->video_mode,
     "my_paint", sfClose | sfResize, NULL);
-    if (st->window == NULL)
-        return 84;
-
     st->lastPos = sfMouse_getPositionRenderWindow(st->window);
     st->my_toolBanner = sfTexture_createFromFile("image/toolBanner.jpg", NULL);
     st->my_greyBanner = sfTexture_createFromFile("image/greyBanner.jpg", NULL);
     st->my_eraser_s = sfTexture_createFromFile("image/eraser.png", NULL);
-
+    st->my_cross = sfTexture_createFromFile("image/cross.png", NULL);
     st->toolBanner = sfSprite_create();
     st->scale_toolBanner = (sfVector2f){2, 0.06};
     st->pos_toolBanner = (sfVector2f){0, 0};
@@ -147,6 +165,13 @@ int main(void)
     sfSprite_setScale(st->eraser_s, st->scale_eraser_s);
     sfSprite_setTexture(st->eraser_s, st->my_eraser_s, sfTrue);
     sfSprite_setPosition(st->eraser_s, st->pos_eraser_s);
+
+    st->cross = sfSprite_create();
+    st->scale_cross = (sfVector2f){0.1, 0.1};
+    st->pos_cross = (sfVector2f){1210, 215};
+    sfSprite_setScale(st->cross, st->scale_cross);
+    sfSprite_setTexture(st->cross, st->my_cross, sfTrue);
+    sfSprite_setPosition(st->cross, st->pos_cross);
 
     st->clock = sfClock_create();
     if (st->clock == NULL) // Add clock creation check
@@ -252,6 +277,15 @@ int main(void)
     sfText_setPosition(st->howToUse_text, st->pos_howToUse_text);
     sfText_setFillColor(st->howToUse_text, sfWhite);
 
+    st->choose_pencil = "Taille du pinceau :";
+    st->choose_pencil_text = sfText_create();
+    st->pos_choose_pencil_text = (sfVector2f){850, 220};
+    sfText_setString(st->choose_pencil_text, st->choose_pencil);
+    sfText_setFont(st->choose_pencil_text, st->font_text);
+    sfText_setCharacterSize(st->choose_pencil_text, 24);
+    sfText_setPosition(st->choose_pencil_text, st->pos_choose_pencil_text);
+    sfText_setFillColor(st->choose_pencil_text, sfWhite);
+
     st->rectangle_file = sfRectangleShape_create();
     st->size_rec_file = (sfVector2f){200, 230};
     sfRectangleShape_setSize(st->rectangle_file, st->size_rec_file);
@@ -323,6 +357,13 @@ int main(void)
     st->position_rec_cyan = (sfVector2f){1030, 100};
     sfRectangleShape_setPosition(st->rectangle_cyan, st->position_rec_cyan);
 
+    st->rectangle_pencil = sfRectangleShape_create();
+    st->size_rec_pencil = (sfVector2f){600, 200};
+    sfRectangleShape_setSize(st->rectangle_pencil, st->size_rec_pencil);
+    sfRectangleShape_setFillColor(st->rectangle_pencil, grey);
+    st->position_rec_pencil = (sfVector2f){650, 200};
+    sfRectangleShape_setPosition(st->rectangle_pencil, st->position_rec_pencil);
+
     st->pencilColor = sfColor_fromRGB(0, 0, 0);
 
     sfUint8 pixels[(WINDOW_WIDTH / PIXEL_SIZE) * (WINDOW_HEIGHT / PIXEL_SIZE) * 4];
@@ -356,7 +397,7 @@ int main(void)
         sfVector2i adaptedMousePosition;
         st->mouse_pos.x = st->mouse.x;
         st->mouse_pos.y = st->mouse.y;
-        // printf("x : %d; y : %d\n", st->mouse.x, st->mouse.y);
+        printf("x : %d; y : %d\n", st->mouse.x, st->mouse.y);
         st->currentPos = sfMouse_getPositionRenderWindow(st->window);
         button_close(st);
 
@@ -452,7 +493,7 @@ int main(void)
             st->mouse.y >= 200 && st->mouse.y <= 230){
                 if_save_pressed(st, &j);
                 if (st->key_save == 1)
-                    sfImage_saveToFile(screenshot, "image.jpg");
+                    sfImage_saveToFile(screenshot, "untitled.jpg");
             }
         }
         if (st->key_new_file == 1)
@@ -462,6 +503,17 @@ int main(void)
             sfRenderWindow_drawRectangleShape(st->window, st->rectangle_modify, NULL);
             sfRenderWindow_drawText(st->window, st->pencil_text, NULL);
             sfRenderWindow_drawText(st->window, st->eraser_text, NULL);
+            if (st->mouse.x >= 200 && st->mouse.x <= 400 &&
+            st->mouse.y >= 90 && st->mouse.y <= 110)
+                if_pencil_pressed(st);
+        }
+        if (st->key_pencil == 1){
+            sfRenderWindow_drawRectangleShape(st->window, st->rectangle_pencil, NULL);
+            sfRenderWindow_drawText(st->window, st->choose_pencil_text, NULL);
+            sfRenderWindow_drawSprite(st->window, st->cross, NULL);
+            if (st->mouse.x >= 1208 && st->mouse.x <= 1238 &&
+            st->mouse.y >= 218 && st->mouse.y <= 238)
+                if_cross_pressed(st);
         }
         if (st->key_help == 1){
             sfRenderWindow_drawRectangleShape(st->window, st->rectangle_save, NULL);
@@ -470,11 +522,5 @@ int main(void)
         }
         sfRenderWindow_display(st->window);
     }
-    sfSprite_destroy(sprite);
-    sfTexture_destroy(texture);
-    sfRenderTexture_destroy(st->renderTexture);
-    sfSprite_destroy(st->textureSprite);
-    sfRenderWindow_destroy(st->window);
-    free(st);
     return 0;
 }

@@ -44,6 +44,7 @@ typedef struct {
     int key_help;
     int key_new_file;
     int key_save;
+    int key_pencil;
     int i;
 
     sfVideoMode video_mode;
@@ -64,6 +65,11 @@ typedef struct {
     sfSprite *eraser_s;
     sfVector2f scale_eraser_s;
     sfVector2f pos_eraser_s;
+
+    sfTexture *my_cross;
+    sfSprite *cross;
+    sfVector2f scale_cross;
+    sfVector2f pos_cross;
 
     sfVector2i mouse;
     sfVector2f mouse_pos;
@@ -118,9 +124,9 @@ typedef struct {
     sfText *howToUse_text;
     sfVector2f pos_howToUse_text;
 
-    char *text;
-    sfText *text_text;
-    sfVector2f pos_text_text;
+    char *choose_pencil;
+    sfText *choose_pencil_text;
+    sfVector2f pos_choose_pencil_text;
 
     sfRectangleShape *rectangle_file;
     sfVector2f size_rec_file;
@@ -137,6 +143,10 @@ typedef struct {
     sfRectangleShape *rectangle_new_file;
     sfVector2f size_rec_new_file;
     sfVector2f position_rec_new_file;
+
+    sfRectangleShape *rectangle_pencil;
+    sfVector2f size_rec_pencil;
+    sfVector2f position_rec_pencil;
 
     sfRectangleShape *rectangle_red;
     sfVector2f size_rec_red;
