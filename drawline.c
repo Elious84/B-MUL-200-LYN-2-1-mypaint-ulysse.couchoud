@@ -13,7 +13,8 @@
 
 #include "my.h"
 
-void drawLine(int x0, int y0, int x1, int y1, sfUint8 *pixels) {
+void drawLine(int x0, int y0, int x1, int y1, sfUint8 *pixels, name_t *st)
+{
     int dx = abs(x1 - x0);
     int dy = abs(y1 - y0);
     int sx, sy;
@@ -40,13 +41,13 @@ void drawLine(int x0, int y0, int x1, int y1, sfUint8 *pixels) {
             err += dx;
             y0 += sy;
         }
-
+        sfColor brushColor = st->pencilColor;
         for (int i = -NEIGHBOR_PIXELS; i <= NEIGHBOR_PIXELS; ++i) {
             for (int j = -NEIGHBOR_PIXELS; j <= NEIGHBOR_PIXELS; ++j) {
-                pixels[(x0 + i + (y0 + j) * (WINDOW_WIDTH / PIXEL_SIZE)) * 4] = 255; // Red
-                pixels[(x0 + i + (y0 + j) * (WINDOW_WIDTH / PIXEL_SIZE)) * 4 + 1] = 0; // Green
-                pixels[(x0 + i + (y0 + j) * (WINDOW_WIDTH / PIXEL_SIZE)) * 4 + 2] = 0; // Blue
-                pixels[(x0 + i + (y0 + j) * (WINDOW_WIDTH / PIXEL_SIZE)) * 4 + 3] = 255; // Alpha
+                pixels[(x0 + i + (y0 + j) * (WINDOW_WIDTH / PIXEL_SIZE)) * 4] = brushColor.r; // Red
+                pixels[(x0 + i + (y0 + j) * (WINDOW_WIDTH / PIXEL_SIZE)) * 4 + 1] = brushColor.g; // Green
+                pixels[(x0 + i + (y0 + j) * (WINDOW_WIDTH / PIXEL_SIZE)) * 4 + 2] = brushColor.b; // Blue
+                pixels[(x0 + i + (y0 + j) * (WINDOW_WIDTH / PIXEL_SIZE)) * 4 + 3] = brushColor.a; // Alpha
             }
         }
     }

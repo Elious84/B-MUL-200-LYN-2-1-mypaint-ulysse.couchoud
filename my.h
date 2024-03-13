@@ -42,6 +42,7 @@ typedef struct {
     int key_file;
     int key_modify;
     int key_save;
+    int key_new_file;
     int i;
 
     sfVideoMode video_mode;
@@ -52,6 +53,11 @@ typedef struct {
     sfSprite *toolBanner;
     sfVector2f scale_toolBanner;
     sfVector2f pos_toolBanner;
+
+    sfTexture *my_greyBanner;
+    sfSprite *greyBanner;
+    sfVector2f scale_greyBanner;
+    sfVector2f pos_greyBanner;
 
     sfVector2i mouse;
     sfVector2f mouse_pos;
@@ -106,6 +112,10 @@ typedef struct {
     sfText *howToUse_text;
     sfVector2f pos_howToUse_text;
 
+    char *text;
+    sfText *text_text;
+    sfVector2f pos_text_text;
+
     sfRectangleShape *rectangle_file;
     sfVector2f size_rec_file;
     sfVector2f position_rec_file;
@@ -117,8 +127,38 @@ typedef struct {
     sfRectangleShape *rectangle_save;
     sfVector2f size_rec_save;
     sfVector2f position_rec_save;
+
+    sfRectangleShape *rectangle_new_file;
+    sfVector2f size_rec_new_file;
+    sfVector2f position_rec_new_file;
+
+    sfRectangleShape *rectangle_red;
+    sfVector2f size_rec_red;
+    sfVector2f position_rec_red;
+
+    sfRectangleShape *rectangle_blue;
+    sfVector2f size_rec_blue;
+    sfVector2f position_rec_blue;
+
+    sfRectangleShape *rectangle_black;
+    sfVector2f size_rec_black;
+    sfVector2f position_rec_black;
+
+    sfRectangleShape *rectangle_green;
+    sfVector2f size_rec_green;
+    sfVector2f position_rec_green;
+
+    sfRectangleShape *rectangle_pink;
+    sfVector2f size_rec_pink;
+    sfVector2f position_rec_pink;
+
+    sfRectangleShape *rectangle_cyan;
+    sfVector2f size_rec_cyan;
+    sfVector2f position_rec_cyan;
+
+    sfColor pencilColor;
 } name_t;
 
-void drawLine(int x0, int y0, int x1, int y1, sfUint8 *pixels);
+void drawLine(int x0, int y0, int x1, int y1, sfUint8 *pixels, name_t *st);
 
 #endif /* !MY_H_ */

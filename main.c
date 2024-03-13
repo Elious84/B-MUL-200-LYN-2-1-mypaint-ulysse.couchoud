@@ -1,10 +1,9 @@
 #include "my.h"
-#include <SFML/Graphics/Color.h>
 
 #define WINDOW_WIDTH 1920
-#define WINDOW_HEIGHT 900
+#define WINDOW_HEIGHT 1080
 #define PIXEL_SIZE 1
-#define NEIGHBOR_PIXELS 5 // Taille de la zone autour du pixel cliqué
+#define NEIGHBOR_PIXELS 5
 
 void button_close(name_t *st)
 {
@@ -35,7 +34,7 @@ int if_file_pressed(name_t *st, int *j)
         }
         sfClock_restart(st->clock);
     }
-    return 0; // Add return statement
+    return 0;
 }
 
 int if_modify_pressed(name_t *st, int *j)
@@ -53,7 +52,17 @@ int if_modify_pressed(name_t *st, int *j)
         }
         sfClock_restart(st->clock);
     }
-    return 0; // Add return statement
+    return 0;
+}
+
+int if_new_file_pressed(name_t *st, int *j)
+{
+    if (st->event.type == sfEvtMouseButtonPressed){
+        if (st->event.mouseButton.button == sfMouseLeft){
+            st->key_new_file = 1;
+        }
+    }
+    return 0;
 }
 
 int if_save_pressed(name_t *st, int *j)
@@ -71,7 +80,7 @@ int if_save_pressed(name_t *st, int *j)
         }
         sfClock_restart(st->clock);
     }
-    return 0; // Add return statement
+    return 0;
 }
 
 int main(void)
@@ -79,24 +88,23 @@ int main(void)
     name_t *st;
     int j = 0;
     st = malloc(sizeof(name_t));
-    if (st == NULL) // Add memory allocation check
+    if (st == NULL)
         return 84;
 
     st->key_file = 0;
     st->key_modify = 0;
-    st->key_save = 0; // Initialize key_save
-
+    st->key_save = 0;
+    st->key_new_file = 0;
     st->i = 0;
     st->video_mode = (sfVideoMode){1920, 1080, 32};
     st->window = sfRenderWindow_create(st->video_mode,
     "my_paint", sfClose | sfResize, NULL);
-    if (st->window == NULL) // Add window creation check
+    if (st->window == NULL)
         return 84;
 
     st->lastPos = sfMouse_getPositionRenderWindow(st->window);
     st->my_toolBanner = sfTexture_createFromFile("image/toolBanner.jpg", NULL);
-    if (st->my_toolBanner == NULL) // Add texture creation check
-        return 84;
+    st->my_greyBanner = sfTexture_createFromFile("image/greyBanner.jpg", NULL);
 
     st->toolBanner = sfSprite_create();
     st->scale_toolBanner = (sfVector2f){2, 0.06};
@@ -104,6 +112,13 @@ int main(void)
     sfSprite_setScale(st->toolBanner, st->scale_toolBanner);
     sfSprite_setTexture(st->toolBanner, st->my_toolBanner, sfTrue);
     sfSprite_setPosition(st->toolBanner, st->pos_toolBanner);
+
+    st->greyBanner = sfSprite_create();
+    st->scale_greyBanner = (sfVector2f){3, 0.8};
+    st->pos_greyBanner = (sfVector2f){0, 0};
+    sfSprite_setScale(st->greyBanner, st->scale_greyBanner);
+    sfSprite_setTexture(st->greyBanner, st->my_greyBanner , sfTrue);
+    sfSprite_setPosition(st->greyBanner, st->pos_greyBanner );
 
     st->clock = sfClock_create();
     if (st->clock == NULL) // Add clock creation check
@@ -118,7 +133,7 @@ int main(void)
     if (st->textureSprite == NULL) // Add texture sprite creation check
         return 84;
 
-        st->font_text = sfFont_createFromFile("image/Roboto-Black.ttf");
+    st->font_text = sfFont_createFromFile("image/Roboto-Black.ttf");
     st->file = "Fichier";
     st->file_text = sfText_create();
     st->pos_file_text = (sfVector2f){50, 5};
@@ -231,7 +246,58 @@ int main(void)
     st->position_rec_save = (sfVector2f){400, 45};
     sfRectangleShape_setPosition(st->rectangle_save, st->position_rec_save);
 
-    sfUint8 pixels[(WINDOW_WIDTH / PIXEL_SIZE) * (WINDOW_HEIGHT / PIXEL_SIZE) * 4]; // RGBA format
+    st->rectangle_new_file = sfRectangleShape_create();
+    st->size_rec_new_file = (sfVector2f){600, 600};
+    sfRectangleShape_setSize(st->rectangle_new_file, st->size_rec_new_file);
+    sfRectangleShape_setFillColor(st->rectangle_new_file, grey);
+    st->position_rec_new_file = (sfVector2f){650, 200};
+    sfRectangleShape_setPosition(st->rectangle_new_file, st->position_rec_new_file);
+
+    st->rectangle_red = sfRectangleShape_create();
+    st->size_rec_red = (sfVector2f){30, 30};
+    sfRectangleShape_setSize(st->rectangle_red, st->size_rec_red);
+    sfRectangleShape_setFillColor(st->rectangle_red, sfRed);
+    st->position_rec_red = (sfVector2f){830, 100};
+    sfRectangleShape_setPosition(st->rectangle_red, st->position_rec_red);
+
+    st->rectangle_blue = sfRectangleShape_create();
+    st->size_rec_blue = (sfVector2f){30, 30};
+    sfRectangleShape_setSize(st->rectangle_blue, st->size_rec_blue);
+    sfRectangleShape_setFillColor(st->rectangle_blue, sfBlue);
+    st->position_rec_blue = (sfVector2f){870, 100};
+    sfRectangleShape_setPosition(st->rectangle_blue, st->position_rec_blue);
+
+    st->rectangle_black = sfRectangleShape_create();
+    st->size_rec_black = (sfVector2f){30, 30};
+    sfRectangleShape_setSize(st->rectangle_black, st->size_rec_black);
+    sfRectangleShape_setFillColor(st->rectangle_black, sfBlack);
+    st->position_rec_black = (sfVector2f){910, 100};
+    sfRectangleShape_setPosition(st->rectangle_black, st->position_rec_black);
+
+    st->rectangle_green = sfRectangleShape_create();
+    st->size_rec_green = (sfVector2f){30, 30};
+    sfRectangleShape_setSize(st->rectangle_green, st->size_rec_green);
+    sfRectangleShape_setFillColor(st->rectangle_green, sfGreen);
+    st->position_rec_green = (sfVector2f){950, 100};
+    sfRectangleShape_setPosition(st->rectangle_green, st->position_rec_green);
+
+    st->rectangle_pink = sfRectangleShape_create();
+    st->size_rec_pink = (sfVector2f){30, 30};
+    sfRectangleShape_setSize(st->rectangle_pink, st->size_rec_pink);
+    sfRectangleShape_setFillColor(st->rectangle_pink, sfYellow);
+    st->position_rec_pink = (sfVector2f){990, 100};
+    sfRectangleShape_setPosition(st->rectangle_pink, st->position_rec_pink);
+
+    st->rectangle_cyan = sfRectangleShape_create();
+    st->size_rec_cyan = (sfVector2f){30, 30};
+    sfRectangleShape_setSize(st->rectangle_cyan, st->size_rec_cyan);
+    sfRectangleShape_setFillColor(st->rectangle_cyan, sfCyan);
+    st->position_rec_cyan = (sfVector2f){1030, 100};
+    sfRectangleShape_setPosition(st->rectangle_cyan, st->position_rec_cyan);
+
+    st->pencilColor = sfColor_fromRGB(0, 0, 0);
+
+    sfUint8 pixels[(WINDOW_WIDTH / PIXEL_SIZE) * (WINDOW_HEIGHT / PIXEL_SIZE) * 4];
 
     // Initialize the pixels to white
     for (int i = 0; i < (WINDOW_WIDTH / PIXEL_SIZE) * (WINDOW_HEIGHT / PIXEL_SIZE) * 4; i += 4) {
@@ -261,24 +327,25 @@ int main(void)
         sfVector2i adaptedMousePosition;
         st->mouse_pos.x = st->mouse.x;
         st->mouse_pos.y = st->mouse.y;
+        printf("x : %d; y : %d\n", st->mouse.x, st->mouse.y);
         st->currentPos = sfMouse_getPositionRenderWindow(st->window);
         button_close(st);
 
         if (st->isDrawing) {
             int x = sfMouse_getPositionRenderWindow(st->window).x / PIXEL_SIZE;
             int y = sfMouse_getPositionRenderWindow(st->window).y / PIXEL_SIZE;
-            drawLine(st->lastPos.x, st->lastPos.y, st->currentPos.x, st->currentPos.y, pixels);
-
+            drawLine(st->lastPos.x, st->lastPos.y, st->currentPos.x, st->currentPos.y, pixels, st);
             // Set the clicked pixel and its neighbors to red
+            sfColor brushColor = st->pencilColor;
             for (int i = -NEIGHBOR_PIXELS; i <= NEIGHBOR_PIXELS; ++i) {
                 for (int j = -NEIGHBOR_PIXELS; j <= NEIGHBOR_PIXELS; ++j) {
                     int nx = x + i;
                     int ny = y + j;
                     if (nx >= 0 && nx < WINDOW_WIDTH / PIXEL_SIZE && ny >= 0 && ny < WINDOW_HEIGHT / PIXEL_SIZE) {
-                        pixels[(nx + ny * (WINDOW_WIDTH / PIXEL_SIZE)) * 4] = 255; // Red
-                        pixels[(nx + ny * (WINDOW_WIDTH / PIXEL_SIZE)) * 4 + 1] = 0; // Green
-                        pixels[(nx + ny * (WINDOW_WIDTH / PIXEL_SIZE)) * 4 + 2] = 0; // Blue
-                        pixels[(nx + ny * (WINDOW_WIDTH / PIXEL_SIZE)) * 4 + 3] = 255; // Alpha
+                        pixels[(nx + ny * (WINDOW_WIDTH / PIXEL_SIZE)) * 4] = brushColor.r; // Red
+                        pixels[(nx + ny * (WINDOW_WIDTH / PIXEL_SIZE)) * 4 + 1] = brushColor.g; // Green
+                        pixels[(nx + ny * (WINDOW_WIDTH / PIXEL_SIZE)) * 4 + 2] = brushColor.b; // Blue
+                        pixels[(nx + ny * (WINDOW_WIDTH / PIXEL_SIZE)) * 4 + 3] = brushColor.a; // Alpha
                     }
                 }
             }
@@ -291,10 +358,41 @@ int main(void)
         sfRenderWindow_clear(st->window, sfBlack);
         sfRenderWindow_drawSprite(st->window, sprite, NULL);
         sfRenderWindow_drawSprite(st->window, st->textureSprite, NULL);
+        sfRenderWindow_drawSprite(st->window, st->greyBanner, NULL);
         sfRenderWindow_drawSprite(st->window, st->toolBanner, NULL);
+        sfRenderWindow_drawRectangleShape(st->window, st->rectangle_red, NULL);
+        sfRenderWindow_drawRectangleShape(st->window, st->rectangle_blue, NULL);
+        sfRenderWindow_drawRectangleShape(st->window, st->rectangle_black, NULL);
+        sfRenderWindow_drawRectangleShape(st->window, st->rectangle_green, NULL);
+        sfRenderWindow_drawRectangleShape(st->window, st->rectangle_pink, NULL);
+        sfRenderWindow_drawRectangleShape(st->window, st->rectangle_cyan, NULL);
         sfRenderWindow_drawText(st->window, st->file_text, NULL);
         sfRenderWindow_drawText(st->window, st->edit_text, NULL);
         sfRenderWindow_drawText(st->window, st->help_text, NULL);
+
+        if (st->mouse.x >= 830 && st->mouse.x <= 860 &&
+        st->mouse.y >= 100 && st->mouse.y <= 130)
+            st->pencilColor = sfRed;
+
+        if (st->mouse.x >= 870 && st->mouse.x <= 900 &&
+        st->mouse.y >= 100 && st->mouse.y <= 130)
+            st->pencilColor = sfBlue;
+
+        if (st->mouse.x >= 910 && st->mouse.x <= 940 &&
+        st->mouse.y >= 100 && st->mouse.y <= 130)
+            st->pencilColor = sfBlack;
+
+        if (st->mouse.x >= 950 && st->mouse.x <= 990 &&
+        st->mouse.y >= 100 && st->mouse.y <= 130)
+            st->pencilColor = sfGreen;
+
+        if (st->mouse.x >= 990 && st->mouse.x <= 1030 &&
+        st->mouse.y >= 100 && st->mouse.y <= 130)
+            st->pencilColor = sfYellow;
+
+        if (st->mouse.x >= 1030 && st->mouse.x <= 1070 &&
+        st->mouse.y >= 100 && st->mouse.y <= 130)
+            st->pencilColor = sfCyan;
 
         if (st->mouse.x >= 0 && st->mouse.x <= 135 &&
         st->mouse.y >= 0 && st->mouse.y <= 45)
@@ -313,7 +411,13 @@ int main(void)
             sfRenderWindow_drawText(st->window, st->new_file_text, NULL);
             sfRenderWindow_drawText(st->window, st->open_file_text, NULL);
             sfRenderWindow_drawText(st->window, st->save_file_text, NULL);
+            if (st->mouse.x >= 0 && st->mouse.x <= 200 &&
+            st->mouse.y >= 85 && st->mouse.y <= 100)
+                if_new_file_pressed(st, &j);
         }
+        if (st->key_new_file == 1)
+            sfRenderWindow_drawRectangleShape(st->window, st->rectangle_new_file, NULL);
+
         if (st->key_modify == 1){
             sfRenderWindow_drawRectangleShape(st->window, st->rectangle_modify, NULL);
             sfRenderWindow_drawText(st->window, st->pencil_text, NULL);
