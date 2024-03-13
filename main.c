@@ -1,16 +1,8 @@
-/*
-** EPITECH PROJECT, 2024
-** B-MUL-200-LYN-2-1-mypaint-ulysse.couchoud
-** File description:
-** main
-*/
-
 #include "my.h"
 #include <SFML/Graphics/Color.h>
 
-
 #define WINDOW_WIDTH 1920
-#define WINDOW_HEIGHT 980
+#define WINDOW_HEIGHT 900
 #define PIXEL_SIZE 1
 #define NEIGHBOR_PIXELS 5 // Taille de la zone autour du pixel cliqué
 
@@ -28,7 +20,6 @@ void button_close(name_t *st)
     }
 }
 
-
 int if_file_pressed(name_t *st, int *j)
 {
     st->i = sfTime_asMilliseconds(sfClock_getElapsedTime(st->clock));
@@ -44,6 +35,7 @@ int if_file_pressed(name_t *st, int *j)
         }
         sfClock_restart(st->clock);
     }
+    return 0; // Add return statement
 }
 
 int if_modify_pressed(name_t *st, int *j)
@@ -61,6 +53,7 @@ int if_modify_pressed(name_t *st, int *j)
         }
         sfClock_restart(st->clock);
     }
+    return 0; // Add return statement
 }
 
 int if_save_pressed(name_t *st, int *j)
@@ -78,6 +71,7 @@ int if_save_pressed(name_t *st, int *j)
         }
         sfClock_restart(st->clock);
     }
+    return 0; // Add return statement
 }
 
 int main(void)
@@ -85,15 +79,25 @@ int main(void)
     name_t *st;
     int j = 0;
     st = malloc(sizeof(name_t));
+    if (st == NULL) // Add memory allocation check
+        return 84;
+
     st->key_file = 0;
     st->key_modify = 0;
-    st->i = 0;
+    st->key_save = 0; // Initialize key_save
 
+    st->i = 0;
     st->video_mode = (sfVideoMode){1920, 1080, 32};
     st->window = sfRenderWindow_create(st->video_mode,
     "my_paint", sfClose | sfResize, NULL);
+    if (st->window == NULL) // Add window creation check
+        return 84;
+
     st->lastPos = sfMouse_getPositionRenderWindow(st->window);
     st->my_toolBanner = sfTexture_createFromFile("image/toolBanner.jpg", NULL);
+    if (st->my_toolBanner == NULL) // Add texture creation check
+        return 84;
+
     st->toolBanner = sfSprite_create();
     st->scale_toolBanner = (sfVector2f){2, 0.06};
     st->pos_toolBanner = (sfVector2f){0, 0};
@@ -102,13 +106,19 @@ int main(void)
     sfSprite_setPosition(st->toolBanner, st->pos_toolBanner);
 
     st->clock = sfClock_create();
+    if (st->clock == NULL) // Add clock creation check
+        return 84;
 
     st->isDrawing = sfFalse;
     st->renderTexture = sfRenderTexture_create(1920, 1200, sfFalse);
-    st->textureSprite = sfSprite_create();
-    sfSprite_setTexture(st->textureSprite, sfRenderTexture_getTexture(st->renderTexture), sfFalse);
+    if (st->renderTexture == NULL) // Add render texture creation check
+        return 84;
 
-    st->font_text = sfFont_createFromFile("image/Roboto-Black.ttf");
+    st->textureSprite = sfSprite_create();
+    if (st->textureSprite == NULL) // Add texture sprite creation check
+        return 84;
+
+        st->font_text = sfFont_createFromFile("image/Roboto-Black.ttf");
     st->file = "Fichier";
     st->file_text = sfText_create();
     st->pos_file_text = (sfVector2f){50, 5};
@@ -232,7 +242,13 @@ int main(void)
     }
 
     sfTexture* texture = sfTexture_create(WINDOW_WIDTH / PIXEL_SIZE, WINDOW_HEIGHT / PIXEL_SIZE);
+    if (texture == NULL) // Add texture creation check
+        return 84;
+
     sfSprite* sprite = sfSprite_create();
+    if (sprite == NULL) // Add sprite creation check
+        return 84;
+
     sfVector2f pos_draw = {0, 8};
     sfSprite_setTexture(sprite, texture, sfTrue);
     sfSprite_setPosition(sprite, pos_draw);
@@ -245,13 +261,13 @@ int main(void)
         sfVector2i adaptedMousePosition;
         st->mouse_pos.x = st->mouse.x;
         st->mouse_pos.y = st->mouse.y;
-        // printf("%d : %d\n", st->mouse.x, st->mouse.y);
         st->currentPos = sfMouse_getPositionRenderWindow(st->window);
         button_close(st);
 
         if (st->isDrawing) {
             int x = sfMouse_getPositionRenderWindow(st->window).x / PIXEL_SIZE;
             int y = sfMouse_getPositionRenderWindow(st->window).y / PIXEL_SIZE;
+            drawLine(st->lastPos.x, st->lastPos.y, st->currentPos.x, st->currentPos.y, pixels);
 
             // Set the clicked pixel and its neighbors to red
             for (int i = -NEIGHBOR_PIXELS; i <= NEIGHBOR_PIXELS; ++i) {

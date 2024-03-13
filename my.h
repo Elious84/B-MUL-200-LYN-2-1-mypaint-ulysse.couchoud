@@ -119,6 +119,6 @@ typedef struct {
     sfVector2f position_rec_save;
 } name_t;
 
-void drawLine(name_t *st, sfColor color);
+void drawLine(int x0, int y0, int x1, int y1, sfUint8 *pixels);
 
 #endif /* !MY_H_ */
