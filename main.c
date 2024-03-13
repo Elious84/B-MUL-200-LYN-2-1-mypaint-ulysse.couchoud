@@ -87,6 +87,7 @@ int main(void)
 {
     name_t *st;
     int j = 0;
+
     st = malloc(sizeof(name_t));
     if (st == NULL)
         return 84;
@@ -105,6 +106,7 @@ int main(void)
     st->lastPos = sfMouse_getPositionRenderWindow(st->window);
     st->my_toolBanner = sfTexture_createFromFile("image/toolBanner.jpg", NULL);
     st->my_greyBanner = sfTexture_createFromFile("image/greyBanner.jpg", NULL);
+    st->my_eraser_s = sfTexture_createFromFile("image/eraser.png", NULL);
 
     st->toolBanner = sfSprite_create();
     st->scale_toolBanner = (sfVector2f){2, 0.06};
@@ -117,8 +119,15 @@ int main(void)
     st->scale_greyBanner = (sfVector2f){3, 0.8};
     st->pos_greyBanner = (sfVector2f){0, 0};
     sfSprite_setScale(st->greyBanner, st->scale_greyBanner);
-    sfSprite_setTexture(st->greyBanner, st->my_greyBanner , sfTrue);
-    sfSprite_setPosition(st->greyBanner, st->pos_greyBanner );
+    sfSprite_setTexture(st->greyBanner, st->my_greyBanner, sfTrue);
+    sfSprite_setPosition(st->greyBanner, st->pos_greyBanner);
+
+    st->eraser_s = sfSprite_create();
+    st->scale_eraser_s = (sfVector2f){0.02, 0.02};
+    st->pos_eraser_s = (sfVector2f){1200, 95};
+    sfSprite_setScale(st->eraser_s, st->scale_eraser_s);
+    sfSprite_setTexture(st->eraser_s, st->my_eraser_s, sfTrue);
+    sfSprite_setPosition(st->eraser_s, st->pos_eraser_s);
 
     st->clock = sfClock_create();
     if (st->clock == NULL) // Add clock creation check
@@ -360,6 +369,7 @@ int main(void)
         sfRenderWindow_drawSprite(st->window, st->textureSprite, NULL);
         sfRenderWindow_drawSprite(st->window, st->greyBanner, NULL);
         sfRenderWindow_drawSprite(st->window, st->toolBanner, NULL);
+        sfRenderWindow_drawSprite(st->window, st->eraser_s, NULL);
         sfRenderWindow_drawRectangleShape(st->window, st->rectangle_red, NULL);
         sfRenderWindow_drawRectangleShape(st->window, st->rectangle_blue, NULL);
         sfRenderWindow_drawRectangleShape(st->window, st->rectangle_black, NULL);
@@ -393,6 +403,10 @@ int main(void)
         if (st->mouse.x >= 1030 && st->mouse.x <= 1070 &&
         st->mouse.y >= 100 && st->mouse.y <= 130)
             st->pencilColor = sfCyan;
+
+        if (st->mouse.x >= 1200 && st->mouse.x <= 1244 &&
+        st->mouse.y >= 100 && st->mouse.y <= 130)
+            st->pencilColor = sfWhite;
 
         if (st->mouse.x >= 0 && st->mouse.x <= 135 &&
         st->mouse.y >= 0 && st->mouse.y <= 45)

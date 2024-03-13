@@ -59,6 +59,11 @@ typedef struct {
     sfVector2f scale_greyBanner;
     sfVector2f pos_greyBanner;
 
+    sfTexture *my_eraser_s;
+    sfSprite *eraser_s;
+    sfVector2f scale_eraser_s;
+    sfVector2f pos_eraser_s;
+
     sfVector2i mouse;
     sfVector2f mouse_pos;
 
