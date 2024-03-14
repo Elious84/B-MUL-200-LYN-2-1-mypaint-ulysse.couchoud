@@ -1,7 +1,7 @@
 #include "my.h"
 
-#define WINDOW_WIDTH 1000
-#define WINDOW_HEIGHT 1000
+#define WINDOW_WIDTH 1500
+#define WINDOW_HEIGHT 650
 #define PIXEL_SIZE 10
 
 void button_close(name_t *st)
@@ -383,7 +383,7 @@ int main(void)
     sfTexture* texture = sfTexture_create(WINDOW_WIDTH, WINDOW_HEIGHT);
     sfSprite* sprite = sfSprite_create();
     sfImage* image = sfImage_create(WINDOW_WIDTH, WINDOW_HEIGHT);
-    st->pixelPos = (sfVector2i){650, 300};
+    st->pixelPos = (sfVector2i){200, 270};
     sfVector2f spritePosition = {0, 0}; // Nouvelle variable pour la position du sprite
     st->color = st->pencilColor;
 
