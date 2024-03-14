@@ -68,30 +68,30 @@ typedef struct {
     sfVector2f scale_eraser_s;
     sfVector2f pos_eraser_s;
 
-    sfTexture *my_circle_thickness;
-    sfSprite *circle_thickness;
-    sfVector2f scale_circle_thickness;
-    sfVector2f pos_circle_thickness;
+    sfTexture *my_circle;
+    sfSprite *circle;
+    sfVector2f scale_circle;
+    sfVector2f pos_circle;
 
-    sfTexture *my_circle_thickness_2;
-    sfSprite *circle_thickness_2;
-    sfVector2f scale_circle_thickness_2;
-    sfVector2f pos_circle_thickness_2;
+    sfTexture *my_circle_2;
+    sfSprite *circle_2;
+    sfVector2f scale_circle_2;
+    sfVector2f pos_circle_2;
 
-    sfTexture *my_circle_thickness_3;
-    sfSprite *circle_thickness_3;
-    sfVector2f scale_circle_thickness_3;
-    sfVector2f pos_circle_thickness_3;
+    sfTexture *my_circle_3;
+    sfSprite *circle_3;
+    sfVector2f scale_circle_3;
+    sfVector2f pos_circle_3;
 
-    sfTexture *my_circle_thickness_4;
-    sfSprite *circle_thickness_4;
-    sfVector2f scale_circle_thickness_4;
-    sfVector2f pos_circle_thickness_4;
+    sfTexture *my_circle_4;
+    sfSprite *circle_4;
+    sfVector2f scale_circle_4;
+    sfVector2f pos_circle_4;
 
-    sfTexture *my_circle_thickness_5;
-    sfSprite *circle_thickness_5;
-    sfVector2f scale_circle_thickness_5;
-    sfVector2f pos_circle_thickness_5;
+    sfTexture *my_circle_5;
+    sfSprite *circle_5;
+    sfVector2f scale_circle_5;
+    sfVector2f pos_circle_5;
 
     sfTexture *my_cross;
     sfSprite *cross;
@@ -209,9 +209,71 @@ typedef struct {
     sfVector2i endPos;
     int width;
     int height;
+    float zoom;
+
+    sfColor grey;
+    sfColor second_grey;
+
+    sfTexture* texture;
+    sfSprite* sprite;
+    sfImage* image;
+
+    int WINDOW_WIDTH;
+    int WINDOW_HEIGHT;
+
+    sfVector2f spritePosition;
+
+    sfFloatRect visibleArea;
+
+    sfVector2i adaptedMousePosition;
+
+    sfColor brushColor;
+    int pixelSize;
+    sfVector2i mousePos;
+    sfVector2f adaptedMousePos;
+
+    sfVector2f spriteScale;
 } name_t;
 
-void drawLine(sfImage* image, name_t *st, int pixelSize);
+void draw_line(sfImage *image, name_t *st, int pixelSize);
 void my_putstr(char *str);
+void initialize_to_zero(name_t *st);
+void initialize_from_files(name_t *st);
+void initialize_part1(name_t *st);
+void initialize_part2(name_t *st);
+void initialize_part3(name_t *st);
+void initialize_text_part1(name_t *st);
+void initialize_text_part2(name_t *st);
+void initialize_text_part3(name_t *st);
+void initialize_text_part4(name_t *st);
+void initialize_text_part5(name_t *st);
+void initialize_text_part6(name_t *st);
+void initialize_rec_part1(name_t *st);
+void initialize_rec_part2(name_t *st);
+void initialize_rec_part3(name_t *st);
+void initialize_rec_part4(name_t *st);
+void initialize_part4(name_t *st);
+int if_eraser_pressed(name_t *st);
+int if_thickness5_pressed(name_t *st);
+int if_thickness1_pressed(name_t *st);
+int if_thickness2_pressed(name_t *st);
+int if_thickness3_pressed(name_t *st);
+int if_thickness4_pressed(name_t *st);
+int if_cross_pressed(name_t *st);
+int if_pencil_pressed(name_t *st);
+int if_save_pressed(name_t *st, int *j);
+int if_help_pressed(name_t *st, int *j);
+int if_new_file_pressed(name_t *st, int *j);
+int if_modify_pressed(name_t *st, int *j);
+int if_file_pressed(name_t *st, int *j);
+void button_close(name_t *st);
+void change_rectangle_color(name_t *st);
+void change_rectangle_color2(name_t *st);
+void tool_bar_pos(name_t *st, int *j);
+void key_file_and_new_file(name_t *st, int *j);
+void key_modify(name_t *st);
+void key_pencil(name_t *st);
+void key_eraser(name_t *st);
+void key_help(name_t *st);
 
 #endif /* !MY_H_ */
