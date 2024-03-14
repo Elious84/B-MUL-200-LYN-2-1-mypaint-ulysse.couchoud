@@ -45,6 +45,8 @@ typedef struct {
     int key_new_file;
     int key_save;
     int key_pencil;
+    int key_eraser;
+    int pixel_size;
     int i;
 
     sfVideoMode video_mode;
@@ -152,6 +154,10 @@ typedef struct {
     char *choose_pencil;
     sfText *choose_pencil_text;
     sfVector2f pos_choose_pencil_text;
+
+    char *choose_eraser;
+    sfText *choose_eraser_text;
+    sfVector2f pos_choose_eraser_text;
 
     sfRectangleShape *rectangle_file;
     sfVector2f size_rec_file;

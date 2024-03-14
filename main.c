@@ -2,7 +2,6 @@
 
 #define WINDOW_WIDTH 1500
 #define WINDOW_HEIGHT 650
-#define PIXEL_SIZE 10
 
 void button_close(name_t *st)
 {
@@ -127,6 +126,67 @@ int if_cross_pressed(name_t *st)
     if (st->event.type == sfEvtMouseButtonPressed){
         if (st->event.mouseButton.button == sfMouseLeft){
             st->key_pencil = 0;
+            st->key_eraser = 0;
+        }
+    }
+    return 0;
+}
+
+int if_thickness4_pressed(name_t *st)
+{
+    if (st->event.type == sfEvtMouseButtonPressed){
+        if (st->event.mouseButton.button == sfMouseLeft){
+            st->pixel_size = 60;
+        }
+    }
+    return 0;
+}
+
+int if_thickness3_pressed(name_t *st)
+{
+    if (st->event.type == sfEvtMouseButtonPressed){
+        if (st->event.mouseButton.button == sfMouseLeft){
+            st->pixel_size = 40;
+        }
+    }
+    return 0;
+}
+
+int if_thickness2_pressed(name_t *st)
+{
+    if (st->event.type == sfEvtMouseButtonPressed){
+        if (st->event.mouseButton.button == sfMouseLeft){
+            st->pixel_size = 20;
+        }
+    }
+    return 0;
+}
+
+int if_thickness1_pressed(name_t *st)
+{
+    if (st->event.type == sfEvtMouseButtonPressed){
+        if (st->event.mouseButton.button == sfMouseLeft){
+            st->pixel_size = 10;
+        }
+    }
+    return 0;
+}
+
+int if_thickness5_pressed(name_t *st)
+{
+    if (st->event.type == sfEvtMouseButtonPressed){
+        if (st->event.mouseButton.button == sfMouseLeft){
+            st->pixel_size = 3;
+        }
+    }
+    return 0;
+}
+
+int if_eraser_pressed(name_t *st)
+{
+    if (st->event.type == sfEvtMouseButtonPressed){
+        if (st->event.mouseButton.button == sfMouseLeft){
+            st->key_eraser = 1;
         }
     }
     return 0;
@@ -141,6 +201,7 @@ int main(void)
     if (st == NULL)
         return 84;
 
+    st->pixel_size = 10;
     st->key_file = 0;
     st->key_modify = 0;
     st->key_help = 0;
@@ -148,6 +209,7 @@ int main(void)
     st->key_save = 0;
     st->i = 0;
     st->key_pencil = 0;
+    st->key_eraser = 0;
     st->video_mode = (sfVideoMode){1920, 1080, 32};
     st->window = sfRenderWindow_create(st->video_mode,
     "my_paint", sfClose | sfResize, NULL);
@@ -230,11 +292,11 @@ int main(void)
 
     st->isDrawing = sfFalse;
     st->renderTexture = sfRenderTexture_create(1920, 1200, sfFalse);
-    if (st->renderTexture == NULL) // Add render texture creation check
+    if (st->renderTexture == NULL)
         return 84;
 
     st->textureSprite = sfSprite_create();
-    if (st->textureSprite == NULL) // Add texture sprite creation check
+    if (st->textureSprite == NULL)
         return 84;
 
     st->font_text = sfFont_createFromFile("image/Roboto-Black.ttf");
@@ -337,6 +399,15 @@ int main(void)
     sfText_setPosition(st->choose_pencil_text, st->pos_choose_pencil_text);
     sfText_setFillColor(st->choose_pencil_text, sfWhite);
 
+    st->choose_eraser = "Taille de la gomme :";
+    st->choose_eraser_text = sfText_create();
+    st->pos_choose_eraser_text = (sfVector2f){850, 220};
+    sfText_setString(st->choose_eraser_text, st->choose_eraser);
+    sfText_setFont(st->choose_eraser_text, st->font_text);
+    sfText_setCharacterSize(st->choose_eraser_text, 24);
+    sfText_setPosition(st->choose_eraser_text, st->pos_choose_eraser_text);
+    sfText_setFillColor(st->choose_eraser_text, sfWhite);
+
     st->rectangle_file = sfRectangleShape_create();
     st->size_rec_file = (sfVector2f){200, 230};
     sfRectangleShape_setSize(st->rectangle_file, st->size_rec_file);
@@ -425,7 +496,6 @@ int main(void)
     sfVector2f spritePosition = {0, 0};
     st->color = st->pencilColor;
 
-    // Initialize image with white pixels
     for (int x = 0; x < WINDOW_WIDTH; x++) {
         for (int y = 0; y < WINDOW_HEIGHT; y++) {
             sfImage_setPixel(image, x, y, sfWhite);
@@ -435,6 +505,8 @@ int main(void)
     sfTexture_updateFromImage(texture, image, 0, 0);
 
     sfSprite_setTexture(sprite, texture, sfTrue);
+
+    int pixelSize;
 
     while (sfRenderWindow_isOpen(st->window)) {
         st->mouse = sfMouse_getPositionRenderWindow(st->window);
@@ -449,7 +521,7 @@ int main(void)
         st->endPos = st->currentPos;
         st->width = WINDOW_WIDTH;
         st->height = WINDOW_HEIGHT;
-        int pixelSize = PIXEL_SIZE;
+        pixelSize = st->pixel_size;
         if (sfMouse_isButtonPressed(sfMouseLeft)) {
             drawLine(image, st, pixelSize);
             sfTexture_updateFromImage(texture, image, 0, 0);
@@ -544,6 +616,9 @@ int main(void)
             if (st->mouse.x >= 200 && st->mouse.x <= 400 &&
             st->mouse.y >= 90 && st->mouse.y <= 110)
                 if_pencil_pressed(st);
+            if (st->mouse.x >= 241 && st->mouse.x <= 352 &&
+            st->mouse.y >= 146 && st->mouse.y <= 173)
+                if_eraser_pressed(st);
         }
         if (st->key_pencil == 1){
             sfRenderWindow_drawRectangleShape(st->window, st->rectangle_pencil, NULL);
@@ -557,6 +632,49 @@ int main(void)
             if (st->mouse.x >= 1208 && st->mouse.x <= 1238 &&
             st->mouse.y >= 218 && st->mouse.y <= 238)
                 if_cross_pressed(st);
+            if (st->mouse.x >= 1121 && st->mouse.x <= 1200 &&
+            st->mouse.y >= 280 && st->mouse.y <= 363)
+                if_thickness4_pressed(st);
+            if (st->mouse.x >= 1000 && st->mouse.x <= 1062 &&
+            st->mouse.y >= 280 && st->mouse.y <= 350)
+                if_thickness3_pressed(st);
+            if (st->mouse.x >= 890 && st->mouse.x <= 930 &&
+            st->mouse.y >= 300 && st->mouse.y <= 344)
+                if_thickness2_pressed(st);
+            if (st->mouse.x >= 780 && st->mouse.x <= 812 &&
+            st->mouse.y >= 316 && st->mouse.y <= 336)
+                if_thickness1_pressed(st);
+            if (st->mouse.x >= 700 && st->mouse.x <= 710 &&
+            st->mouse.y >= 323 && st->mouse.y <= 333)
+                if_thickness5_pressed(st);
+        }
+        if (st->key_eraser == 1){
+            sfRenderWindow_drawRectangleShape(st->window, st->rectangle_pencil, NULL);
+            sfRenderWindow_drawText(st->window, st->choose_eraser_text, NULL);
+            sfRenderWindow_drawSprite(st->window, st->cross, NULL);
+            sfRenderWindow_drawSprite(st->window, st->circle_thickness_5, NULL);
+            sfRenderWindow_drawSprite(st->window, st->circle_thickness, NULL);
+            sfRenderWindow_drawSprite(st->window, st->circle_thickness_2, NULL);
+            sfRenderWindow_drawSprite(st->window, st->circle_thickness_3, NULL);
+            sfRenderWindow_drawSprite(st->window, st->circle_thickness_4, NULL);
+            if (st->mouse.x >= 1208 && st->mouse.x <= 1238 &&
+            st->mouse.y >= 218 && st->mouse.y <= 238)
+                if_cross_pressed(st);
+            if (st->mouse.x >= 1121 && st->mouse.x <= 1200 &&
+            st->mouse.y >= 280 && st->mouse.y <= 363)
+                if_thickness4_pressed(st);
+            if (st->mouse.x >= 1000 && st->mouse.x <= 1062 &&
+            st->mouse.y >= 280 && st->mouse.y <= 350)
+                if_thickness3_pressed(st);
+            if (st->mouse.x >= 890 && st->mouse.x <= 930 &&
+            st->mouse.y >= 300 && st->mouse.y <= 344)
+                if_thickness2_pressed(st);
+            if (st->mouse.x >= 780 && st->mouse.x <= 812 &&
+            st->mouse.y >= 316 && st->mouse.y <= 336)
+                if_thickness1_pressed(st);
+            if (st->mouse.x >= 700 && st->mouse.x <= 710 &&
+            st->mouse.y >= 323 && st->mouse.y <= 333)
+                if_thickness5_pressed(st);
         }
         if (st->key_help == 1){
             sfRenderWindow_drawRectangleShape(st->window, st->rectangle_save, NULL);
