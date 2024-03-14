@@ -27,6 +27,11 @@ void button_close(name_t *st)
                 st->pixelPos.y -= 10;
             if (st->event.key.code == sfKeyDown)
                 st->pixelPos.y += 10;
+            if (st->event.key.code == sfKeyA && st->zoom < 2.0f)
+                st->zoom += 0.01f;
+                // Zoom out
+            if (st->event.key.code == sfKeyE && st->zoom > 0.5f)
+                st->zoom -= 0.01f;
         }
         if (st->event.type == sfEvtMouseButtonPressed && st->event.mouseButton.button == sfMouseLeft) {
             st->color = sfRed;
@@ -200,7 +205,7 @@ int main(void)
     st = malloc(sizeof(name_t));
     if (st == NULL)
         return 84;
-
+    st->zoom = 1.0f;
     st->pixel_size = 10;
     st->key_file = 0;
     st->key_modify = 0;
@@ -531,6 +536,8 @@ int main(void)
         spritePosition.x = (float)st->pixelPos.x;
         spritePosition.y = (float)st->pixelPos.y;
         sfSprite_setPosition(sprite, spritePosition);
+        sfVector2f spriteScale = {st->zoom, st->zoom};
+        sfSprite_setScale(sprite, spriteScale);
 
         st->lastPos = st->currentPos;
         sfRenderWindow_clear(st->window, second_grey);

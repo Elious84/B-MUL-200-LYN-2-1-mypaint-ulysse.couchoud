@@ -209,6 +209,7 @@ typedef struct {
     sfVector2i endPos;
     int width;
     int height;
+    float zoom;
 } name_t;
 
 void drawLine(sfImage* image, name_t *st, int pixelSize);
