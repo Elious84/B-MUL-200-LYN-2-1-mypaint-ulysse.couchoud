@@ -1,7 +1,7 @@
 #include "my.h"
 
-#define WINDOW_WIDTH 600
-#define WINDOW_HEIGHT 600
+#define WINDOW_WIDTH 1000
+#define WINDOW_HEIGHT 1000
 #define PIXEL_SIZE 10
 
 void button_close(name_t *st)
@@ -17,13 +17,13 @@ void button_close(name_t *st)
         }
         if (st->event.type == sfEvtKeyPressed) {
             if (st->event.key.code == sfKeyLeft)
-                st->pixelPos.x -= 5;
+                st->pixelPos.x -= 10;
             if (st->event.key.code == sfKeyRight)
-                st->pixelPos.x += 5;
+                st->pixelPos.x += 10;
             if (st->event.key.code == sfKeyUp)
-                st->pixelPos.y -= 5;
+                st->pixelPos.y -= 10;
             if (st->event.key.code == sfKeyDown)
-                st->pixelPos.y += 5;
+                st->pixelPos.y += 10;
         }
         if (st->event.type == sfEvtMouseButtonPressed && st->event.mouseButton.button == sfMouseLeft) {
             st->color = sfRed;
@@ -423,7 +423,7 @@ int main(void)
         sfSprite_setPosition(sprite, spritePosition);
 
         st->lastPos = st->currentPos;
-        sfRenderWindow_clear(st->window, sfBlack);
+        sfRenderWindow_clear(st->window, grey);
         sfRenderWindow_drawSprite(st->window, sprite, NULL);
         sfVector2i mousePos = sfMouse_getPositionRenderWindow(st->window);
         sfVector2f adaptedMousePos = {(float)(mousePos.x - st->pixelPos.x), (float)(mousePos.y - st->pixelPos.y)};
