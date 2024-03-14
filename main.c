@@ -9,6 +9,10 @@ void button_close(name_t *st)
     while (sfRenderWindow_pollEvent(st->window, &(st->event))){
         if (st->event.type == sfEvtClosed)
             sfRenderWindow_close(st->window);
+        if (st->event.type == sfEvtResized) {
+            sfFloatRect visibleArea = {0, 0, st->event.size.width, st->event.size.height};
+            sfRenderWindow_setView(st->window, sfView_createFromRect(visibleArea));
+        }
         if (st->event.type == sfEvtMouseButtonPressed && st->event.mouseButton.button == sfMouseLeft) {
             st->isDrawing = sfTrue;
         }
