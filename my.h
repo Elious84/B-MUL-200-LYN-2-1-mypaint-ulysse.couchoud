@@ -81,6 +81,16 @@ typedef struct {
     sfVector2f scale_circle_thickness_3;
     sfVector2f pos_circle_thickness_3;
 
+    sfTexture *my_circle_thickness_4;
+    sfSprite *circle_thickness_4;
+    sfVector2f scale_circle_thickness_4;
+    sfVector2f pos_circle_thickness_4;
+
+    sfTexture *my_circle_thickness_5;
+    sfSprite *circle_thickness_5;
+    sfVector2f scale_circle_thickness_5;
+    sfVector2f pos_circle_thickness_5;
+
     sfTexture *my_cross;
     sfSprite *cross;
     sfVector2f scale_cross;

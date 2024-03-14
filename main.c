@@ -155,6 +155,8 @@ int main(void)
     st->my_circle_thickness = sfTexture_createFromFile("image/circle.png", NULL);
     st->my_circle_thickness_2 = sfTexture_createFromFile("image/circle.png", NULL);
     st->my_circle_thickness_3 = sfTexture_createFromFile("image/circle.png", NULL);
+    st->my_circle_thickness_4 = sfTexture_createFromFile("image/circle.png", NULL);
+    st->my_circle_thickness_5 = sfTexture_createFromFile("image/circle.png", NULL);
     st->toolBanner = sfSprite_create();
     st->scale_toolBanner = (sfVector2f){2, 0.06};
     st->pos_toolBanner = (sfVector2f){0, 0};
@@ -185,24 +187,38 @@ int main(void)
 
     st->circle_thickness = sfSprite_create();
     st->scale_circle_thickness = (sfVector2f){0.04, 0.04};
-    st->pos_circle_thickness = (sfVector2f){700, 300};
+    st->pos_circle_thickness = (sfVector2f){790, 316};
     sfSprite_setScale(st->circle_thickness, st->scale_circle_thickness);
     sfSprite_setTexture(st->circle_thickness, st->my_circle_thickness, sfTrue);
     sfSprite_setPosition(st->circle_thickness, st->pos_circle_thickness);
 
     st->circle_thickness_2 = sfSprite_create();
     st->scale_circle_thickness_2 = (sfVector2f){0.08, 0.08};
-    st->pos_circle_thickness_2 = (sfVector2f){800, 300};
+    st->pos_circle_thickness_2 = (sfVector2f){890, 305};
     sfSprite_setScale(st->circle_thickness_2, st->scale_circle_thickness_2);
     sfSprite_setTexture(st->circle_thickness_2, st->my_circle_thickness_2, sfTrue);
     sfSprite_setPosition(st->circle_thickness_2, st->pos_circle_thickness_2);
 
     st->circle_thickness_3 = sfSprite_create();
     st->scale_circle_thickness_3 = (sfVector2f){0.12, 0.12};
-    st->pos_circle_thickness_3 = (sfVector2f){900, 300};
+    st->pos_circle_thickness_3 = (sfVector2f){1000, 293};
     sfSprite_setScale(st->circle_thickness_3, st->scale_circle_thickness_3);
     sfSprite_setTexture(st->circle_thickness_3, st->my_circle_thickness_3, sfTrue);
     sfSprite_setPosition(st->circle_thickness_3, st->pos_circle_thickness_3);
+
+    st->circle_thickness_4 = sfSprite_create();
+    st->scale_circle_thickness_4 = (sfVector2f){0.16, 0.16};
+    st->pos_circle_thickness_4 = (sfVector2f){1120, 280};
+    sfSprite_setScale(st->circle_thickness_4, st->scale_circle_thickness_4);
+    sfSprite_setTexture(st->circle_thickness_4, st->my_circle_thickness_4, sfTrue);
+    sfSprite_setPosition(st->circle_thickness_4, st->pos_circle_thickness_4);
+
+    st->circle_thickness_5 = sfSprite_create();
+    st->scale_circle_thickness_5 = (sfVector2f){0.01, 0.01};
+    st->pos_circle_thickness_5 = (sfVector2f){700, 325};
+    sfSprite_setScale(st->circle_thickness_5, st->scale_circle_thickness_5);
+    sfSprite_setTexture(st->circle_thickness_5, st->my_circle_thickness_5, sfTrue);
+    sfSprite_setPosition(st->circle_thickness_5, st->pos_circle_thickness_5);
 
     st->clock = sfClock_create();
     if (st->clock == NULL)
@@ -529,9 +545,11 @@ int main(void)
             sfRenderWindow_drawRectangleShape(st->window, st->rectangle_pencil, NULL);
             sfRenderWindow_drawText(st->window, st->choose_pencil_text, NULL);
             sfRenderWindow_drawSprite(st->window, st->cross, NULL);
+            sfRenderWindow_drawSprite(st->window, st->circle_thickness_5, NULL);
             sfRenderWindow_drawSprite(st->window, st->circle_thickness, NULL);
             sfRenderWindow_drawSprite(st->window, st->circle_thickness_2, NULL);
             sfRenderWindow_drawSprite(st->window, st->circle_thickness_3, NULL);
+            sfRenderWindow_drawSprite(st->window, st->circle_thickness_4, NULL);
             if (st->mouse.x >= 1208 && st->mouse.x <= 1238 &&
             st->mouse.y >= 218 && st->mouse.y <= 238)
                 if_cross_pressed(st);
