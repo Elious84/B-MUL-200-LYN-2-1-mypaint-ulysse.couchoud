@@ -66,6 +66,21 @@ typedef struct {
     sfVector2f scale_eraser_s;
     sfVector2f pos_eraser_s;
 
+    sfTexture *my_circle_thickness;
+    sfSprite *circle_thickness;
+    sfVector2f scale_circle_thickness;
+    sfVector2f pos_circle_thickness;
+
+    sfTexture *my_circle_thickness_2;
+    sfSprite *circle_thickness_2;
+    sfVector2f scale_circle_thickness_2;
+    sfVector2f pos_circle_thickness_2;
+
+    sfTexture *my_circle_thickness_3;
+    sfSprite *circle_thickness_3;
+    sfVector2f scale_circle_thickness_3;
+    sfVector2f pos_circle_thickness_3;
+
     sfTexture *my_cross;
     sfSprite *cross;
     sfVector2f scale_cross;
@@ -171,10 +186,6 @@ typedef struct {
     sfRectangleShape *rectangle_cyan;
     sfVector2f size_rec_cyan;
     sfVector2f position_rec_cyan;
-
-    sfCircleShape *circle_thickness;
-    sfVector2f size_thickness;
-    sfVector2f position_thickness;
 
     sfColor pencilColor;
     sfVector2i pixelPos;

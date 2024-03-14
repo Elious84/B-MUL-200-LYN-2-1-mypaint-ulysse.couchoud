@@ -152,6 +152,9 @@ int main(void)
     st->my_greyBanner = sfTexture_createFromFile("image/greyBanner.jpg", NULL);
     st->my_eraser_s = sfTexture_createFromFile("image/eraser.png", NULL);
     st->my_cross = sfTexture_createFromFile("image/cross.png", NULL);
+    st->my_circle_thickness = sfTexture_createFromFile("image/circle.png", NULL);
+    st->my_circle_thickness_2 = sfTexture_createFromFile("image/circle.png", NULL);
+    st->my_circle_thickness_3 = sfTexture_createFromFile("image/circle.png", NULL);
     st->toolBanner = sfSprite_create();
     st->scale_toolBanner = (sfVector2f){2, 0.06};
     st->pos_toolBanner = (sfVector2f){0, 0};
@@ -180,8 +183,29 @@ int main(void)
     sfSprite_setTexture(st->cross, st->my_cross, sfTrue);
     sfSprite_setPosition(st->cross, st->pos_cross);
 
+    st->circle_thickness = sfSprite_create();
+    st->scale_circle_thickness = (sfVector2f){0.04, 0.04};
+    st->pos_circle_thickness = (sfVector2f){700, 300};
+    sfSprite_setScale(st->circle_thickness, st->scale_circle_thickness);
+    sfSprite_setTexture(st->circle_thickness, st->my_circle_thickness, sfTrue);
+    sfSprite_setPosition(st->circle_thickness, st->pos_circle_thickness);
+
+    st->circle_thickness_2 = sfSprite_create();
+    st->scale_circle_thickness_2 = (sfVector2f){0.08, 0.08};
+    st->pos_circle_thickness_2 = (sfVector2f){800, 300};
+    sfSprite_setScale(st->circle_thickness_2, st->scale_circle_thickness_2);
+    sfSprite_setTexture(st->circle_thickness_2, st->my_circle_thickness_2, sfTrue);
+    sfSprite_setPosition(st->circle_thickness_2, st->pos_circle_thickness_2);
+
+    st->circle_thickness_3 = sfSprite_create();
+    st->scale_circle_thickness_3 = (sfVector2f){0.12, 0.12};
+    st->pos_circle_thickness_3 = (sfVector2f){900, 300};
+    sfSprite_setScale(st->circle_thickness_3, st->scale_circle_thickness_3);
+    sfSprite_setTexture(st->circle_thickness_3, st->my_circle_thickness_3, sfTrue);
+    sfSprite_setPosition(st->circle_thickness_3, st->pos_circle_thickness_3);
+
     st->clock = sfClock_create();
-    if (st->clock == NULL) // Add clock creation check
+    if (st->clock == NULL)
         return 84;
 
     st->isDrawing = sfFalse;
@@ -297,6 +321,7 @@ int main(void)
     st->size_rec_file = (sfVector2f){200, 230};
     sfRectangleShape_setSize(st->rectangle_file, st->size_rec_file);
     sfColor grey = sfColor_fromRGB(128, 128, 128);
+    sfColor second_grey = sfColor_fromRGB(128, 128, 148);
     sfRectangleShape_setFillColor(st->rectangle_file, grey);
     st->position_rec_file = (sfVector2f){0, 45};
     sfRectangleShape_setPosition(st->rectangle_file, st->position_rec_file);
@@ -371,20 +396,13 @@ int main(void)
     st->position_rec_pencil = (sfVector2f){650, 200};
     sfRectangleShape_setPosition(st->rectangle_pencil, st->position_rec_pencil);
 
-    st->circle_thickness = sfCircleShape_create();
-    st->size_thickness = (sfVector2f){500, 500};
-    sfCircleShape_setScale(st->circle_thickness, st->size_thickness);
-    sfCircleShape_setFillColor(st->circle_thickness, sfBlack);
-    st->position_thickness = (sfVector2f){650, 200};
-    sfCircleShape_setPosition(st->circle_thickness, st->position_thickness);
-
     st->pencilColor = sfColor_fromRGB(0, 0, 0);
 
     sfTexture* texture = sfTexture_create(WINDOW_WIDTH, WINDOW_HEIGHT);
     sfSprite* sprite = sfSprite_create();
     sfImage* image = sfImage_create(WINDOW_WIDTH, WINDOW_HEIGHT);
     st->pixelPos = (sfVector2i){200, 270};
-    sfVector2f spritePosition = {0, 0}; // Nouvelle variable pour la position du sprite
+    sfVector2f spritePosition = {0, 0};
     st->color = st->pencilColor;
 
     // Initialize image with white pixels
@@ -423,7 +441,7 @@ int main(void)
         sfSprite_setPosition(sprite, spritePosition);
 
         st->lastPos = st->currentPos;
-        sfRenderWindow_clear(st->window, grey);
+        sfRenderWindow_clear(st->window, second_grey);
         sfRenderWindow_drawSprite(st->window, sprite, NULL);
         sfVector2i mousePos = sfMouse_getPositionRenderWindow(st->window);
         sfVector2f adaptedMousePos = {(float)(mousePos.x - st->pixelPos.x), (float)(mousePos.y - st->pixelPos.y)};
@@ -440,7 +458,6 @@ int main(void)
         sfRenderWindow_drawText(st->window, st->file_text, NULL);
         sfRenderWindow_drawText(st->window, st->edit_text, NULL);
         sfRenderWindow_drawText(st->window, st->help_text, NULL);
-        sfRenderWindow_drawCircleShape(st->window, st->circle_thickness, NULL);
 
         if (st->mouse.x >= 830 && st->mouse.x <= 860 &&
         st->mouse.y >= 100 && st->mouse.y <= 130)
@@ -512,6 +529,9 @@ int main(void)
             sfRenderWindow_drawRectangleShape(st->window, st->rectangle_pencil, NULL);
             sfRenderWindow_drawText(st->window, st->choose_pencil_text, NULL);
             sfRenderWindow_drawSprite(st->window, st->cross, NULL);
+            sfRenderWindow_drawSprite(st->window, st->circle_thickness, NULL);
+            sfRenderWindow_drawSprite(st->window, st->circle_thickness_2, NULL);
+            sfRenderWindow_drawSprite(st->window, st->circle_thickness_3, NULL);
             if (st->mouse.x >= 1208 && st->mouse.x <= 1238 &&
             st->mouse.y >= 218 && st->mouse.y <= 238)
                 if_cross_pressed(st);
