@@ -212,5 +212,6 @@ typedef struct {
 } name_t;
 
 void drawLine(sfImage* image, name_t *st, int pixelSize);
+void my_putstr(char *str);
 
 #endif /* !MY_H_ */

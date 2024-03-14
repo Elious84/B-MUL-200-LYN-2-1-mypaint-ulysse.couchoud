@@ -513,7 +513,7 @@ int main(void)
         sfVector2i adaptedMousePosition;
         st->mouse_pos.x = st->mouse.x;
         st->mouse_pos.y = st->mouse.y;
-        printf("x : %d; y : %d\n", st->mouse.x, st->mouse.y);
+        // printf("x : %d; y : %d\n", st->mouse.x, st->mouse.y);
         st->currentPos = sfMouse_getPositionRenderWindow(st->window);
         sfColor brushColor = st->pencilColor;
         button_close(st);
@@ -602,12 +602,15 @@ int main(void)
             if (st->mouse.x >= 0 && st->mouse.x <= 200 &&
             st->mouse.y >= 200 && st->mouse.y <= 230){
                 if_save_pressed(st, &j);
-                if (st->key_save == 1)
+                if (st->key_save == 1){
                     sfImage_saveToFile(image, "untitled.jpg");
+                }
             }
         }
-        if (st->key_new_file == 1)
-            sfRenderWindow_drawRectangleShape(st->window, st->rectangle_new_file, NULL);
+        if (st->key_new_file == 1){
+            my_putstr("SF");
+            st->key_new_file = 0;
+        }
 
         if (st->key_modify == 1){
             sfRenderWindow_drawRectangleShape(st->window, st->rectangle_modify, NULL);
