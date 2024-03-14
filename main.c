@@ -407,23 +407,17 @@ int main(void)
         st->currentPos = sfMouse_getPositionRenderWindow(st->window);
         sfColor brushColor = st->pencilColor;
         button_close(st);
-
+        st->startPos = st->lastPos;
+        st->endPos = st->currentPos;
+        st->width = WINDOW_WIDTH;
+        st->height = WINDOW_HEIGHT;
+        int pixelSize = PIXEL_SIZE;
         if (sfMouse_isButtonPressed(sfMouseLeft)) {
-            sfVector2i mousePos = sfMouse_getPositionRenderWindow(st->window);
-            int startX = mousePos.x - PIXEL_SIZE / 2 - st->pixelPos.x;
-            int startY = mousePos.y - PIXEL_SIZE / 2 - st->pixelPos.y;
-
-            // Draw red pixels in the area of mouse click
-            for (int x = startX; x < startX + PIXEL_SIZE; x++) {
-                for (int y = startY; y < startY + PIXEL_SIZE; y++) {
-                    if (x >= 0 && x < WINDOW_WIDTH && y >= 0 && y < WINDOW_HEIGHT)
-                        sfImage_setPixel(image, x, y, brushColor);
-                }
-            }
-
+            drawLine(image, st, pixelSize);
             sfTexture_updateFromImage(texture, image, 0, 0);
         }
 
+        sfTexture_updateFromImage(texture, image, 0, 0);
         spritePosition.x = (float)st->pixelPos.x;
         spritePosition.y = (float)st->pixelPos.y;
         sfSprite_setPosition(sprite, spritePosition);
@@ -433,12 +427,6 @@ int main(void)
         sfRenderWindow_drawSprite(st->window, sprite, NULL);
         sfVector2i mousePos = sfMouse_getPositionRenderWindow(st->window);
         sfVector2f adaptedMousePos = {(float)(mousePos.x - st->pixelPos.x), (float)(mousePos.y - st->pixelPos.y)};
-        sfCircleShape* cursor = sfCircleShape_create();
-        sfCircleShape_setRadius(cursor, 3);
-        sfCircleShape_setFillColor(cursor, sfGreen);
-        sfCircleShape_setPosition(cursor, adaptedMousePos);
-        sfRenderWindow_drawCircleShape(st->window, cursor, NULL);
-        sfCircleShape_destroy(cursor);
         sfRenderWindow_drawSprite(st->window, st->textureSprite, NULL);
         sfRenderWindow_drawSprite(st->window, st->greyBanner, NULL);
         sfRenderWindow_drawSprite(st->window, st->toolBanner, NULL);

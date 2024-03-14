@@ -179,8 +179,11 @@ typedef struct {
     sfColor pencilColor;
     sfVector2i pixelPos;
     sfColor color;
+    sfVector2i endPos;
+    int width;
+    int height;
 } name_t;
 
-void drawLine(int x0, int y0, int x1, int y1, sfUint8 *pixels, name_t *st);
+void drawLine(sfImage* image, name_t *st, int pixelSize);
 
 #endif /* !MY_H_ */
