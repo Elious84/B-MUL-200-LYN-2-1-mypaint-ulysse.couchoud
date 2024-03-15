@@ -6,6 +6,7 @@
 */
 
 #include "my.h"
+#include <SFML/Graphics/Color.h>
 
 void key_options(name_t *st)
 {
@@ -57,11 +58,17 @@ void key_help(name_t *st)
         sfRenderWindow_drawText(st->window, st->options_text, NULL);
         sfRenderWindow_drawText(st->window, st->howToUse_text, NULL);
         if (st->mouse.x >= 400 && st->mouse.x <= 600 &&
-        st->mouse.y >= 83 && st->mouse.y <= 117)
+        st->mouse.y >= 83 && st->mouse.y <= 117) {
+            sfText_setFillColor(st->options_text, st->pencilColor);
             if_options_pressed(st);
+        } else
+            sfText_setFillColor(st->options_text, sfWhite);
         if (st->mouse.x >= 400 && st->mouse.x <= 600 &&
-        st->mouse.y >= 135 && st->mouse.y <= 170)
+        st->mouse.y >= 135 && st->mouse.y <= 170) {
+            sfText_setFillColor(st->howToUse_text, st->pencilColor);
             if_second_help_pressed(st);
+        } else
+            sfText_setFillColor(st->howToUse_text, sfWhite);
     }
     key_options(st);
     key_second_help(st);
