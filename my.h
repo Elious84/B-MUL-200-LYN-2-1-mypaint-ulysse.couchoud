@@ -48,6 +48,8 @@ typedef struct {
     int key_eraser;
     int pixel_size;
     int key_open_file;
+    int key_options;
+    int key_help2;
     int i;
 
     char *str_file_name;
@@ -75,6 +77,16 @@ typedef struct {
     sfSprite *circle;
     sfVector2f scale_circle;
     sfVector2f pos_circle;
+
+    sfTexture *my_optionss;
+    sfSprite *optionss;
+    sfVector2f scale_optionss;
+    sfVector2f pos_optionss;
+
+    sfTexture *my_helpp;
+    sfSprite *helpp;
+    sfVector2f scale_helpp;
+    sfVector2f pos_helpp;
 
     sfTexture *my_circle_2;
     sfSprite *circle_2;
@@ -286,5 +298,8 @@ void create_new_image(name_t *st);
 void inside_key_file(name_t *st, int *j);
 void if_open_file_pressed(name_t *st, int *j);
 void key_open_file(name_t *st);
+void key_help(name_t *st);
+void if_second_help_pressed(name_t *st);
+void key_second_help(name_t *st);
 
 #endif /* !MY_H_ */

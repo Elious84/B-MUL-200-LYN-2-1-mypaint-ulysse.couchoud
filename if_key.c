@@ -8,16 +8,6 @@
 #include "my.h"
 #include <SFML/Graphics/Color.h>
 
-void key_help(name_t *st)
-{
-    if (st->key_help == 1){
-        sfRenderWindow_drawRectangleShape(st->window,
-        st->rectangle_save, NULL);
-        sfRenderWindow_drawText(st->window, st->options_text, NULL);
-        sfRenderWindow_drawText(st->window, st->howToUse_text, NULL);
-    }
-}
-
 static void draw_sprite_eraser(name_t *st)
 {
     sfRenderWindow_drawRectangleShape(st->window, st->rectangle_pencil, NULL);

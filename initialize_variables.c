@@ -7,6 +7,16 @@
 
 #include "my.h"
 
+static void initialize_part8(name_t *st)
+{
+    st->helpp = sfSprite_create();
+    st->scale_helpp = (sfVector2f){1, 1};
+    st->pos_helpp = (sfVector2f){300, 200};
+    sfSprite_setScale(st->helpp, st->scale_helpp);
+    sfSprite_setTexture(st->helpp, st->my_helpp, sfTrue);
+    sfSprite_setPosition(st->helpp, st->pos_helpp);
+}
+
 void initialize_part4(name_t *st)
 {
     st->texture = sfTexture_create(st->WINDOW_WIDTH, st->WINDOW_HEIGHT);
@@ -22,6 +32,13 @@ void initialize_part4(name_t *st)
     }
     sfTexture_updateFromImage(st->texture, st->image, 0, 0);
     sfSprite_setTexture(st->sprite, st->texture, sfTrue);
+    st->optionss = sfSprite_create();
+    st->scale_optionss = (sfVector2f){1, 1};
+    st->pos_optionss = (sfVector2f){300, 200};
+    sfSprite_setScale(st->optionss, st->scale_optionss);
+    sfSprite_setTexture(st->optionss, st->my_optionss, sfTrue);
+    sfSprite_setPosition(st->optionss, st->pos_optionss);
+    initialize_part8(st);
 }
 
 void initialize_part3(name_t *st)
@@ -100,6 +117,8 @@ void initialize_from_files(name_t *st)
     st->my_circle_3 = sfTexture_createFromFile("image/circle.png", NULL);
     st->my_circle_4 = sfTexture_createFromFile("image/circle.png", NULL);
     st->my_circle_5 = sfTexture_createFromFile("image/circle.png", NULL);
+    st->my_optionss = sfTexture_createFromFile("image/options.png", NULL);
+    st->my_helpp = sfTexture_createFromFile("image/help.png", NULL);
     st->toolBanner = sfSprite_create();
     st->scale_toolBanner = (sfVector2f){2, 0.06};
     st->pos_toolBanner = (sfVector2f){0, 0};

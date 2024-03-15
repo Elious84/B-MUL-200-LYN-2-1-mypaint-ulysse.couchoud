@@ -30,6 +30,8 @@ void call_function(name_t *st)
 
 void initialize_to_zero(name_t *st)
 {
+    st->key_help2 = 0;
+    st->key_options = 0;
     st->key_open_file = 0;
     st->zoom = 1.0f;
     st->pixel_size = 10;
@@ -80,6 +82,7 @@ void draw_sprite(name_t *st)
     st->adaptedMousePos =
     (sfVector2f){(float)(st->mousePos.x - st->pixelPos.x),
     (float)(st->mousePos.y - st->pixelPos.y)};
+    printf("x : %d; y : %d\n", st->mouse.x, st->mouse.y);
     sfRenderWindow_drawSprite(st->window, st->textureSprite, NULL);
     sfRenderWindow_drawSprite(st->window, st->greyBanner, NULL);
     sfRenderWindow_drawSprite(st->window, st->toolBanner, NULL);

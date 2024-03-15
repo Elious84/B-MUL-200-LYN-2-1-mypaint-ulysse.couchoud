@@ -56,6 +56,8 @@ int if_cross_pressed(name_t *st)
         if (st->event.mouseButton.button == sfMouseLeft){
             st->key_pencil = 0;
             st->key_eraser = 0;
+            st->key_options = 0;
+            st->key_help2 = 0;
         }
     }
     return 0;
