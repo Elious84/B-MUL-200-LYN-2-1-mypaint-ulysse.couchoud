@@ -109,10 +109,9 @@ int if_modify_pressed(name_t *st, int *j)
 
 int if_new_file_pressed(name_t *st, int *j)
 {
-    if (st->event.type == sfEvtMouseButtonPressed){
-        if (st->event.mouseButton.button == sfMouseLeft){
-            st->key_new_file = 1;
+    if (st->event.type == sfEvtMouseButtonPressed &&
+    st->event.mouseButton.button == sfMouseLeft){
+            st->key_new_file += 1;
         }
-    }
     return 0;
 }

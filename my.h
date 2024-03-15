@@ -276,5 +276,10 @@ void key_modify(name_t *st);
 void key_pencil(name_t *st);
 void key_eraser(name_t *st);
 void key_help(name_t *st);
+int my_getnbr(char const *format);
+void save_file_into_jpg(name_t *st);
+int my_strlen(char *str);
+void create_new_image(name_t *st);
+void inside_key_file(name_t *st, int *j);
 
 #endif /* !MY_H_ */

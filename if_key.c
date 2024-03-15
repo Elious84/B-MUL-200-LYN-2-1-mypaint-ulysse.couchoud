@@ -91,23 +91,7 @@ void key_pencil(name_t *st)
     }
 }
 
-void key_modify(name_t *st)
-{
-    if (st->key_modify == 1){
-        sfRenderWindow_drawRectangleShape(st->window,
-        st->rectangle_modify, NULL);
-        sfRenderWindow_drawText(st->window, st->pencil_text, NULL);
-        sfRenderWindow_drawText(st->window, st->eraser_text, NULL);
-        if (st->mouse.x >= 200 && st->mouse.x <= 400 &&
-        st->mouse.y >= 90 && st->mouse.y <= 110)
-            if_pencil_pressed(st);
-        if (st->mouse.x >= 241 && st->mouse.x <= 352 &&
-        st->mouse.y >= 146 && st->mouse.y <= 173)
-            if_eraser_pressed(st);
-    }
-}
-
-static void inside_key_file(name_t *st, int *j)
+void inside_key_file(name_t *st, int *j)
 {
     if (st->mouse.x >= 0 && st->mouse.x <= 200 &&
     st->mouse.y >= 85 && st->mouse.y <= 100)
@@ -115,24 +99,23 @@ static void inside_key_file(name_t *st, int *j)
     if (st->mouse.x >= 0 && st->mouse.x <= 200 &&
     st->mouse.y >= 200 && st->mouse.y <= 230){
         if_save_pressed(st, j);
-        if (st->key_save == 1){
-            sfImage_saveToFile(st->image, "untitled.jpg");
-        }
     }
+    save_file_into_jpg(st);
 }
 
-void key_file_and_new_file(name_t *st, int *j)
+void save_file_into_jpg(name_t *st)
 {
-    if (st->key_file == 1){
-        sfRenderWindow_drawRectangleShape(st->window,
-        st->rectangle_file, NULL);
-        sfRenderWindow_drawText(st->window, st->new_file_text, NULL);
-        sfRenderWindow_drawText(st->window, st->open_file_text, NULL);
-        sfRenderWindow_drawText(st->window, st->save_file_text, NULL);
-        inside_key_file(st, j);
-    }
-    if (st->key_new_file == 1){
-        my_putstr("SF");
-        st->key_new_file = 0;
+    char *str_file_name = NULL;
+    int str_size = 0;
+    ssize_t size = 0;
+    ssize_t name;
+
+    if (st->key_save == 1){
+        my_putstr("Nom du fichier (avec le format): \n");
+        name = getline(&str_file_name, &size, stdin);
+        str_size = my_strlen(str_file_name);
+        str_file_name[str_size - 1] = '\0';
+        sfImage_saveToFile(st->image, str_file_name);
+        st->key_save = 0;
     }
 }
