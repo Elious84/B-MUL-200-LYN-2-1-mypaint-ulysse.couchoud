@@ -18,6 +18,8 @@ static void draw_sprite_eraser(name_t *st)
     sfRenderWindow_drawSprite(st->window, st->circle_2, NULL);
     sfRenderWindow_drawSprite(st->window, st->circle_3, NULL);
     sfRenderWindow_drawSprite(st->window, st->circle_4, NULL);
+    st->pos_cross = (sfVector2f){1210, 215};
+    sfSprite_setPosition(st->cross, st->pos_cross);
     if (st->mouse.x >= 1208 && st->mouse.x <= 1238 &&
     st->mouse.y >= 218 && st->mouse.y <= 238)
         if_cross_pressed(st);
@@ -55,6 +57,8 @@ static void draw_sprite_pencil(name_t *st)
     sfRenderWindow_drawSprite(st->window, st->circle_2, NULL);
     sfRenderWindow_drawSprite(st->window, st->circle_3, NULL);
     sfRenderWindow_drawSprite(st->window, st->circle_4, NULL);
+    st->pos_cross = (sfVector2f){1210, 215};
+    sfSprite_setPosition(st->cross, st->pos_cross);
     if (st->mouse.x >= 1208 && st->mouse.x <= 1238 &&
     st->mouse.y >= 218 && st->mouse.y <= 238)
         if_cross_pressed(st);
