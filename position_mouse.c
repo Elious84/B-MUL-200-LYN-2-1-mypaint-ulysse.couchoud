@@ -6,18 +6,30 @@
 */
 
 #include "my.h"
+#include <SFML/Graphics/Color.h>
 
 void tool_bar_pos(name_t *st, int *j)
 {
     if (st->mouse.x >= 0 && st->mouse.x <= 135 &&
-    st->mouse.y >= 0 && st->mouse.y <= 45)
+    st->mouse.y >= 0 && st->mouse.y <= 45) {
+        sfText_setFillColor(st->file_text, st->pencilColor);
         if_file_pressed(st, j);
+    } else {
+        sfText_setFillColor(st->file_text, sfWhite);
+    }
     if (st->mouse.x >= 200 && st->mouse.x <= 400 &&
-    st->mouse.y >= 0 && st->mouse.y <= 45)
+    st->mouse.y >= 0 && st->mouse.y <= 45) {
+        sfText_setFillColor(st->edit_text, st->pencilColor);
         if_modify_pressed(st, j);
+    } else {
+        sfText_setFillColor(st->edit_text, sfWhite);
+    }
     if (st->mouse.x >= 400 && st->mouse.x <= 600 &&
-    st->mouse.y >= 0 && st->mouse.y <= 45)
+    st->mouse.y >= 0 && st->mouse.y <= 45) {
+        sfText_setFillColor(st->help_text, st->pencilColor);
         if_help_pressed(st, j);
+    } else
+        sfText_setFillColor(st->help_text, sfWhite);
 }
 
 void change_rectangle_color2(name_t *st)

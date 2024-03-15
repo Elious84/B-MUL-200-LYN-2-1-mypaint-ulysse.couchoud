@@ -6,6 +6,7 @@
 */
 
 #include "my.h"
+#include <SFML/Graphics/Color.h>
 
 void key_help(name_t *st)
 {
@@ -94,15 +95,24 @@ void key_pencil(name_t *st)
 void inside_key_file(name_t *st, int *j)
 {
     if (st->mouse.x >= 0 && st->mouse.x <= 200 &&
-    st->mouse.y >= 85 && st->mouse.y <= 100)
+    st->mouse.y >= 85 && st->mouse.y <= 100) {
+        sfText_setFillColor(st->new_file_text, st->pencilColor);
         if_new_file_pressed(st, j);
-    if (st->mouse.x >= 0 && st->mouse.x <= 200 &&
-    st->mouse.y >= 200 && st->mouse.y <= 230){
-        if_save_pressed(st, j);
+    } else {
+        sfText_setFillColor(st->new_file_text, sfWhite);
     }
     if (st->mouse.x >= 0 && st->mouse.x <= 200 &&
-    st->mouse.y >= 140 && st->mouse.y <= 170)
+    st->mouse.y >= 200 && st->mouse.y <= 230){
+        sfText_setFillColor(st->save_file_text, st->pencilColor);
+        if_save_pressed(st, j);
+    } else
+        sfText_setFillColor(st->save_file_text, sfWhite);
+    if (st->mouse.x >= 0 && st->mouse.x <= 200 &&
+    st->mouse.y >= 140 && st->mouse.y <= 170) {
+        sfText_setFillColor(st->open_file_text, st->pencilColor);
         if_open_file_pressed(st, j);
+    } else
+        sfText_setFillColor(st->open_file_text, sfWhite);
     save_file_into_jpg(st);
 }
 

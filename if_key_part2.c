@@ -49,11 +49,19 @@ void key_modify(name_t *st)
         sfRenderWindow_drawText(st->window, st->pencil_text, NULL);
         sfRenderWindow_drawText(st->window, st->eraser_text, NULL);
         if (st->mouse.x >= 200 && st->mouse.x <= 400 &&
-        st->mouse.y >= 90 && st->mouse.y <= 110)
+        st->mouse.y >= 90 && st->mouse.y <= 110) {
+            sfText_setFillColor(st->pencil_text, st->pencilColor);
             if_pencil_pressed(st);
+        } else {
+            sfText_setFillColor(st->pencil_text, sfWhite);
+        }
         if (st->mouse.x >= 241 && st->mouse.x <= 352 &&
-        st->mouse.y >= 146 && st->mouse.y <= 173)
+        st->mouse.y >= 146 && st->mouse.y <= 173) {
+            sfText_setFillColor(st->eraser_text, st->pencilColor);
             if_eraser_pressed(st);
+        } else {
+            sfText_setFillColor(st->eraser_text, sfWhite);
+        }
     }
 }
 
