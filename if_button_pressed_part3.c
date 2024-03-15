@@ -40,7 +40,7 @@ static void key_pressed(name_t *st)
             st->pixelPos.y += 10;
         if (st->event.key.code == sfKeyA && st->zoom < 2.0f)
             st->zoom += 0.01f;
-        if (st->event.key.code == sfKeyE && st->zoom > 0.5f)
+        if (st->event.key.code == sfKeyE && st->zoom > 1.0f)
             st->zoom -= 0.01f;
     }
 }
