@@ -6,6 +6,7 @@
 */
 
 #include "my.h"
+#include <SFML/Window/Mouse.h>
 
 void call_function(name_t *st)
 {
@@ -64,6 +65,7 @@ void set_variables_value(name_t *st)
         draw_line(st->image, st, st->pixelSize);
         sfTexture_updateFromImage(st->texture, st->image, 0, 0);
     }
+    draw_point(st);
     sfTexture_updateFromImage(st->texture, st->image, 0, 0);
     st->spritePosition.x = (float)st->pixelPos.x;
     st->spritePosition.y = (float)st->pixelPos.y;

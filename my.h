@@ -235,6 +235,7 @@ typedef struct {
     sfVector2f spriteScale;
 } name_t;
 
+void draw_point(name_t *st);
 void draw_line(sfImage *image, name_t *st, int pixelSize);
 void my_putstr(char *str);
 void initialize_to_zero(name_t *st);
