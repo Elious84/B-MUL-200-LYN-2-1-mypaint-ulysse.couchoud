@@ -38,6 +38,7 @@ void key_file_and_new_file(name_t *st, int *j)
         my_putstr("Entrez la largeur de l'image :\n");
         key_new_file(st, j);
     }
+    key_open_file(st);
 }
 
 void key_modify(name_t *st)
@@ -71,4 +72,33 @@ void create_new_image(name_t *st)
     }
     sfTexture_updateFromImage(st->texture, st->image, 0, 0);
     sfSprite_setTexture(st->sprite, st->texture, sfTrue);
+}
+
+static void open_new_image(name_t *st)
+{
+    st->texture = sfTexture_create(st->WINDOW_WIDTH, st->WINDOW_HEIGHT);
+    st->sprite = sfSprite_create();
+    st->image = sfImage_createFromFile(st->str_file_name);
+    st->pixelPos = (sfVector2i){200, 270};
+    st->spritePosition = (sfVector2f){0, 0};
+    st->color = st->pencilColor;
+    sfTexture_updateFromImage(st->texture, st->image, 0, 0);
+    sfSprite_setTexture(st->sprite, st->texture, sfTrue);
+}
+
+void key_open_file(name_t *st)
+{
+    int str_size = 0;
+    ssize_t size = 0;
+    ssize_t input;
+
+    st->str_file_name = NULL;
+    if (st->key_open_file == 1){
+        my_putstr("Entrez le nom du fichier a ouvrir : \n");
+        input = getline(&(st->str_file_name), &size, stdin);
+        str_size = my_strlen(st->str_file_name);
+        st->str_file_name[str_size - 1] = '\0';
+        open_new_image(st);
+        st->key_open_file = 0;
+    }
 }

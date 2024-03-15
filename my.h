@@ -47,7 +47,10 @@ typedef struct {
     int key_pencil;
     int key_eraser;
     int pixel_size;
+    int key_open_file;
     int i;
+
+    char *str_file_name;
 
     sfVideoMode video_mode;
     sfRenderWindow *window;
@@ -281,5 +284,7 @@ void save_file_into_jpg(name_t *st);
 int my_strlen(char *str);
 void create_new_image(name_t *st);
 void inside_key_file(name_t *st, int *j);
+void if_open_file_pressed(name_t *st, int *j);
+void key_open_file(name_t *st);
 
 #endif /* !MY_H_ */

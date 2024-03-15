@@ -30,6 +30,7 @@ void call_function(name_t *st)
 
 void initialize_to_zero(name_t *st)
 {
+    st->key_open_file = 0;
     st->zoom = 1.0f;
     st->pixel_size = 10;
     st->key_file = 0;

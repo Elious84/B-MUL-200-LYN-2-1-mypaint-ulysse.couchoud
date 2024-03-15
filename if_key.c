@@ -100,6 +100,9 @@ void inside_key_file(name_t *st, int *j)
     st->mouse.y >= 200 && st->mouse.y <= 230){
         if_save_pressed(st, j);
     }
+    if (st->mouse.x >= 0 && st->mouse.x <= 200 &&
+    st->mouse.y >= 140 && st->mouse.y <= 170)
+        if_open_file_pressed(st, j);
     save_file_into_jpg(st);
 }
 
