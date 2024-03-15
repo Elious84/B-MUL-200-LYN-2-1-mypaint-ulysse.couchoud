@@ -24,27 +24,36 @@ void change_rectangle_color2(name_t *st)
 {
     if (st->mouse.x >= 990 && st->mouse.x <= 1030 &&
     st->mouse.y >= 100 && st->mouse.y <= 130)
-        st->pencilColor = sfYellow;
+        if (st->event.type == sfEvtMouseButtonPressed)
+            st->pencilColor = sfYellow;
     if (st->mouse.x >= 1030 && st->mouse.x <= 1070 &&
     st->mouse.y >= 100 && st->mouse.y <= 130)
-        st->pencilColor = sfCyan;
+        if (st->event.type == sfEvtMouseButtonPressed)
+            st->pencilColor = sfCyan;
     if (st->mouse.x >= 1200 && st->mouse.x <= 1244 &&
     st->mouse.y >= 100 && st->mouse.y <= 130)
-        st->pencilColor = sfWhite;
+        if (st->event.type == sfEvtMouseButtonPressed)
+            st->pencilColor = sfWhite;
 }
 
 void change_rectangle_color(name_t *st)
 {
     if (st->mouse.x >= 830 && st->mouse.x <= 860 &&
-    st->mouse.y >= 100 && st->mouse.y <= 130)
-        st->pencilColor = sfRed;
+    st->mouse.y >= 100 && st->mouse.y <= 130){
+        if (st->event.type == sfEvtMouseButtonPressed)
+            st->pencilColor = sfRed;
+    }
     if (st->mouse.x >= 870 && st->mouse.x <= 900 &&
-    st->mouse.y >= 100 && st->mouse.y <= 130)
-        st->pencilColor = sfBlue;
+    st->mouse.y >= 100 && st->mouse.y <= 130){
+        if (st->event.type == sfEvtMouseButtonPressed)
+            st->pencilColor = sfBlue;
+    }
     if (st->mouse.x >= 910 && st->mouse.x <= 940 &&
     st->mouse.y >= 100 && st->mouse.y <= 130)
-        st->pencilColor = sfBlack;
+        if (st->event.type == sfEvtMouseButtonPressed)
+            st->pencilColor = sfBlack;
     if (st->mouse.x >= 950 && st->mouse.x <= 990 &&
     st->mouse.y >= 100 && st->mouse.y <= 130)
-        st->pencilColor = sfGreen;
+        if (st->event.type == sfEvtMouseButtonPressed)
+            st->pencilColor = sfGreen;
 }
